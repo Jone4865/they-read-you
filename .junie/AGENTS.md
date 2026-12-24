@@ -1,0 +1,26 @@
+# Project rules
+- Plain HTML, CSS and JavaScript, no dependencies. `rules.js`, `room.js`, `bots.js` and `analyst.js` have no DOM code and run in Node and in the browser.
+- The fan's screen must never receive the call or its reason before the pick. It gets `round`, `no` and `hash` only. The one exception is the peek, when the fan asks for it. `test.js` checks every message.
+- The crowd picture, sound and light on the fan's side must be the same for every call. Anything that differs is a hint.
+- The `told`, `peek` and `hold` pictures belong to the big screen and the replay. They never show on the fan's side during a match.
+- People see one running number, `no`: picks 1 to 8 are watched, 9 to 16 are called, a rematch goes on from 17. `round` (1 to 8) is only for messages. Never show it.
+- Pick nine is the first one called. It gets one beat of its own (`TIME.NINE`) and the last line of the report (`ninth` in `rules.js`).
+- A reason on the screen always comes from a counter that pushed for that call. The same counter is read out twice in a row only when no other count pushed that way.
+- The analyst never misses on purpose. A peek shows the same sealed call the crowd sees.
+- The names of the three lanes live in `LANES` and the word for one of them in `LANE`, both in `rules.js`. Never type them into a screen.
+- Somebody who opens the page alone sits in the crowd first (`crowdFirst` in `app.js`): two picks of a virtual fan, then their own turn. That fan is labelled virtual.
+- `analyst.js` is the place for a second analyst. While its `call` is null, nothing about it shows anywhere. A fan can choose it from the second match on. The game writes its reasons from the picks it says it counted, so numbers cannot be made up.
+- `madeWith` in `analyst.js` says how it was really made. The screens repeat it, so it has to be true.
+- `node bench.js` measures it. `referee.js` checks the rules first. `bench-log.json` and `bench-rounds` are written by the bench only. Results are reported win or lose.
+- `bench-players.js` holds the fans of the test. Do not open it while working on `analyst.js`.
+- `booth.js` has one line for the booth: its name and what is on today. Empty means our own words. The big screen is never blank.
+- Without a big screen the visitor is alone: the dots show the picks being written down, and "I heard that" is not there.
+- Peeked and scrapped picks are left out of the score. Freezing counts as read but teaches the analyst nothing.
+- After a call without a pick the analyst draws its next call by the odds. Repeating the last call would hand the fan the answer.
+- Every message to the big screen goes through `toBig` in `room.js`, so a big screen that was reloaded can be sent the same moment again. Never send those messages to the fan.
+- On the big screen "they" is the crowd and the analyst, "you" is the fan. When the crowd is spoken to, write "the fan".
+- The report names a habit in big type only through `note` in `rules.js`, and `sim.js` counts with that same function.
+- `room.js` owns the clock. Screens do not start or end rounds by themselves.
+- Numbers shown to people come from `results.json` (written by `node sim.js` and `node time.js`) or from the match just played. Never type them in by hand.
+- Virtual players are not people. Say so wherever their numbers appear.
+- Run `node --test` before and after a change. Bundle with `python3 bundle.py`.

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>They Read You</title>
+<meta name="description" content="Everyone sees your next move. Except you.">
+<meta property="og:title" content="They Read You">
+<meta property="og:description" content="Everyone sees your next move. Except you.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <!-- what the crowd sees: before the match, in the replay, and in the big screen window -->
+  <section id="behind" class="scene" aria-label="Seen from the crowd">
+    <div class="art" id="behindArt" aria-hidden="true"></div>
+    <div class="led" id="led" aria-hidden="true"><span id="ledSmall"></span><b id="ledCall"></b><ol id="ledTally" hidden></ol><i id="ledWhy"></i><em id="ledResult"></em></div>
+    <div class="art cut" id="cut" aria-hidden="true"></div>
+    <div class="spots" id="spots" hidden><p class="you">You, back turned</p><p class="them">Everyone else</p></div>
+    <div class="dock" id="dock">
+      <p id="cap" aria-hidden="true" hidden></p>
+      <h1 id="title">They Read You</h1>
+      <p id="tag" hidden>Everyone sees your next move. Except you.</p>
+      <p id="dockText" role="status"></p>
+      <div class="row" id="dockRow"></div>
+    </div>
+    <!-- only in the big screen window -->
+    <div class="task" id="task"><p id="taskRound"></p><p id="taskText" role="status"></p><p id="taskScore"></p></div>
+  </section>
+
+  <!-- what the fan sees -->
+  <section id="fan" class="scene" aria-label="You are the fan" hidden>
+    <div class="art" id="fanArt" aria-hidden="true"></div>
+    <div class="hud"><p class="cnt t" id="cntRead">They read you <b id="sRead">0</b></p><p class="part" id="part"></p><p class="cnt y" id="cntFooled">You fooled them <b id="sFooled">0</b></p><ol id="pips" aria-hidden="true"></ol></div>
+    <p class="note" id="note" role="status"></p>
+    <div class="reveal" id="reveal" role="status" hidden><p><span id="rvSmall">They said</span> <b id="rvCall"></b></p><strong id="rvWord"></strong></div>
+    <div class="phone" id="phone">
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <p class="ask" id="ask"></p>
+      <div class="picks" id="picks">
+        <button type="button" data-lane="0"></button>
+        <button type="button" data-lane="1"></button>
+        <button type="button" data-lane="2"></button>
+      </div>
+      <div class="picks two-up" id="offer" hidden>
+        <button type="button" id="peek">Peek</button>
+        <button type="button" id="pass">Don't look</button>
+      </div>
+      <!-- the big screen window was closed during a match -->
+      <div class="picks two-up" id="lost" hidden>
+        <button type="button" id="reopen">Open it again</button>
+        <button type="button" id="alone">Play on without it</button>
+      </div>
+      <button type="button" id="still" hidden>Still there? Go on</button>
+      <button type="button" id="heard">I heard that</button>
+    </div>
+  </section>
+
+  <section id="card" hidden tabindex="-1" aria-label="Scouting report">
+    <div class="paper">
+      <p class="over" id="cardTop"></p>
+      <p class="gone" id="gone" hidden>The big screen closed. <button type="button" id="reopenCard">Open it again</button></p>
+      <h2 id="verdict"></h2>
+      <div class="gauge" id="gauge" role="img"><div class="track"><i id="gFill"></i><u></u></div><p><b id="gYou"></b><span>Chance: 33%</span></p></div>
+      <p class="luck" id="luck"></p>
+      <p class="left" id="left"></p>
+      <p class="left" id="stood"></p>
+      <ol class="strip" id="strip"></ol>
+      <p class="key" id="basis"></p>
+      <div class="two">
+        <div><h3 id="caughtTop"></h3><p class="fact" id="caught"></p></div>
+        <div><h3>From the seats</h3><p class="fact" id="tip"></p><p class="odds" id="fact"></p></div>
+      </div>
+      <!-- pick nine: the first call they made about this fan -->
+      <div class="ninth"><b aria-hidden="true">9</b><p><strong id="nineBig"></strong><span id="nineSmall"></span></p></div>
+      <div id="versus" hidden><p><span id="vsAName">Last match</span><b id="vsA"></b></p><p><span id="vsBName">This match</span><b id="vsB"></b></p><em id="vsHabit"></em></div>
+      <div class="row"><button type="button" class="go" id="rematch">Again. It remembers you</button><button type="button" class="go" id="rival" hidden></button><button type="button" id="fresh">Next fan</button><button type="button" id="replay">See the replay</button></div>
+      <p class="fine" id="leaving" role="timer"></p>
+      <p class="fine" id="fine"></p>
+      <details><summary>Does Cloud9 really scout opponents?</summary>
+        <p>Yes, by its own account. Cloud9 says its League of Legends data platform enabled "real-time opponent scouting and strategy development" (<a href="https://cloud9.gg/case-study/microsoft-case-study/" target="_blank" rel="noopener">Cloud9 case study</a>). How this game reads you is our own simple version, not Cloud9's method.</p>
+      </details>
+      <details><summary>Was the call really made first?</summary>
+        <p>Before each called pick the call is written as <code>pick number|<span class="lane"></span>|reason|random number</code>. The fan's screen gets only its SHA-256 fingerprint. After the match, the page checks the text against that fingerprint, so neither the call nor the reason can be changed afterwards. A peek shows that same sealed call. The analyst never misses on purpose. <b id="sealCheck"></b></p>
+        <div class="wrap"><table><thead><tr><th>Pick</th><th>You</th><th>Call</th><th>Why</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <p>Both screens run on the same computer, so the fingerprint shows the order of events. It does not stop someone who opens the developer tools.</p>
+      </details>
+      <details><summary>How good is the analyst?</summary>
+        <p id="benchNote"></p>
+        <div class="wrap"><table><thead><tr><th>Virtual player</th><th>Pick 9</th><th>Picks 9 to 16</th><th>Rematch</th><th>Most-used <span class="lane"></span>*</th><th>One counter*</th><th>Two averaged*</th></tr></thead><tbody id="bench"></tbody></table></div>
+        <p>*Three simpler ways, measured in the match on the same picks. "Most-used <span class="lane"></span>" always calls the <span class="lane"></span> used most so far. "One counter" uses only how far the fan moves each time. "Two averaged" is the plain average of those two, and it reads about as well as our seven counters do. We keep seven for the crowd: in one match they hear reasons from <span id="reasons"></span> different counters on average, depending on the fan. <span id="weak"></span> One pick is a single yes or no, so pick nine alone says little about any one fan. No AI service is called. The fan you watch first, before your own turn, is that virtual player with a home <span class="lane"></span>. Both calls and both reasons are the analyst's own. We chose the run: one of the two calls is wrong, and they are not the same lane. The reason on the screen always comes from a counter that pushed for that call. It is not always the strongest one, because the same counter is read out twice in a row only when no other count pushed that way. <span id="dieRate"></span></p>
+        <p id="duel" hidden></p>
+      </details>
+      <details id="built" hidden><summary>How we used JetBrains tools</summary><ol id="builtList"></ol></details>
+      <h3 class="booth">At a booth</h3>
+      <p>One laptop, one big screen behind the fan, no internet. The fan picks by touch or with the <span id="keys"></span> keys. <span id="boothTime"></span> If nobody touches the laptop, it goes back to the start by itself.</p>
+      <button type="button" id="second">Open the big screen in a second window</button>
+      <p class="fine" id="secondNote" role="status"></p>
+    </div>
+  </section>
+</main>
+<script src="booth.js"></script>
+<script src="results.js"></script>
+<script src="rules.js"></script>
+<script src="bots.js"></script>
+<script src="room.js"></script>
+<script src="scene.js"></script>
+<script src="analyst.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

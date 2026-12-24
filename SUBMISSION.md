@@ -1,0 +1,82 @@
+# They Read You
+
+> **Not ready to submit.** Five things are missing:
+> 1. JetBrains work. The hackathon requires a JetBrains tool, and none has been used yet. If there is no record by January 9, we do not submit.
+> 2. The public repository. The code is MIT and has a first local commit, but nothing is on GitHub yet.
+> 3. A public address where the game can be played. Not deployed yet.
+> 4. The video. Not filmed yet. Only the script below exists.
+> 5. Real people. Nothing below has been tried on them.
+>
+> Remove each line only when it is done.
+
+## Tagline
+Everyone sees your next move. Except you.
+
+## Short description
+Cloud9 scouts its opponents. Now it's your turn. **Eight picks to learn you. They call the ninth.**
+
+**Open the link and you are in the crowd first.** The big screen says "Next push: BOT". You know it, and the fan in the picture does not. "This fan went BOT in 5 of the first 8 picks." You let that fan pick, twice. That fan is virtual, and the page says so from the start. The two calls are what our analyst really called in one run. We chose that run: one of the two calls is wrong, and they are not the same lane. Then it is your turn to stand there. A button skips straight to it.
+
+A fan stands with their back to the big screen and chooses a lane to push: TOP, MID or BOT. For the first eight picks the analyst only watches, and the big screen says so: "Still learning. No calls yet." Then the hall goes dark, a big 9 comes up, and the first call follows: "Next push: BOT. This fan went BOT in 5 of the first 8 picks." The crowd gets a second and a half to read it and one job: "Don't tell the fan." Only then do the fan's buttons open, for three seconds. Freezing counts as read, and the laptop says so before the ninth. Then the big screen puts the two lanes side by side, what was called and where the fan went. The same and the crowd laughs. Different and they cheer.
+
+Picks 9 to 16 are all called. Once in there, at a pick that changes every match, the fan may peek at the call. If they do, the big screen tells the crowd: "They know you peeked", and the fan in the picture looks over a shoulder. Now the fan has to decide whether to flip or go there anyway, with everyone watching. That pick is left out of the score. A fan who never looks gets a different ending: "You never peeked", the fan in the picture with folded arms, and then what one look would have said.
+
+At the end the fan turns around, sees what the crowd saw, and gets a scouting report. Its first line is "Cloud9 scouts its opponents. This is yours." It puts the score next to plain chance. If a habit is clear, the report names it. If not, it does not make one up: "We watched 16 picks and still can't describe you." Either way it ends on the ninth: "At pick nine they called BOT. You went TOP."
+
+## Why it works at a booth
+- **The queue has a job.** They know the answer before the fan does, and they have to keep quiet.
+- **It explains scouting by doing it to you.** The big screen opens with "Cloud9 scouts its opponents. Next up: this fan." and tells the crowd "You're the scouts." First they watch, then they use it. Cloud9 writes that its League of Legends data platform enabled "real-time opponent scouting and strategy development" ([Cloud9 case study](https://cloud9.gg/case-study/microsoft-case-study/)). How this game reads you is our own simple version, not Cloud9's method.
+- **A visitor who is alone still gets the joke.** They sit in the crowd before they stand in front of it. While they make their first eight picks, they see each one being written down.
+- **It fits a queue.** About 48 seconds for a quick fan and 91 for a slow one, then a replay of 16 to 19 seconds in the matches we timed. The report goes back to the start by itself 20 seconds after the last touch.
+- **It stops people walking by.** While nobody is playing, the big screen repeats a 15-second preview: the 9, the call, the crowd covering their mouths, the fan's pick, then the laugh or the cheer. After it comes one line of the booth's own, such as what is on today. Staff change it in `booth.js`. If it is empty or broken, our own words are there instead, so the screen is never blank.
+- **It is easy to run.** One laptop, one big screen, one file, no internet, three buttons. The fan picks on the laptop. The picture shows a phone, but there is no phone version.
+- **It puts itself back together.** Close or reload the big screen in the middle of a match and it comes back to the same moment. If it stays closed, the match waits before the next pick and says so. Reload the laptop and both screens go back to the start.
+
+## What if the crowd shouts the answer?
+They will. The fan presses "I heard that". (Without a big screen nobody has seen the call, so the button is not there.) The big screen says SOMEBODY TOLD over a crowd staring at the one with both hands on her mouth. The pick is scrapped and the match moves on. It works only before the fan has picked, so nobody can wipe one after seeing how it went. The analyst then draws a new call by its odds instead of repeating the one that was shouted.
+
+## How it reads you
+Seven small counters each look for one habit: a home lane, what you do after being read, which lane follows which, and so on. They vote on every call, and counters that have been right about you get a bigger say. No AI service is called. Predicting rock-paper-scissors this way is an old idea. What we have not seen elsewhere is showing the prediction to everyone except the player.
+
+Every call carries its reason. The reason always comes from a counter that pushed for that call. It is not always the strongest one: the same counter is read out twice in a row only when no other count pushed that way. It says "Hunch" when little or nothing was counted: "Hunch: after TOP, this fan went BOT once." Call and reason are locked before the pick. The fan's screen receives only the SHA-256 of `pick number|lane|reason|random number` and checks it afterwards. A peek shows that same locked call. The analyst never misses on purpose. A test walks through every message to make sure the call never reaches the fan's screen early.
+
+## What we measured
+**No real person has been measured yet.** These are 20,000 virtual players per row, written by us. Chance is 33.3%.
+
+| Virtual player | Read at picks 9 to 16 |
+|---|---|
+| Rolls a die | 33.4% |
+| Has a home lane, goes there about 70% of the time (55% on purpose, plus a third of the rest) | 61.1% |
+
+The die stays at one in three, so the analyst is not cheating. It is not especially clever either. Nobody could read the home-lane fan more than about 70% of the time. Always calling the most-used lane reads the home-lane fan 68.6% of the time, better than we do, and the plain average of two counters does as well as our seven over all five habits we tried. We keep seven so that the crowd hears more than one kind of reason. The other virtual players, the simpler methods and the weak spots are in `MEASUREMENTS.md`.
+
+## Built with
+Plain HTML, CSS and JavaScript, no dependencies. The big screen is a second window on the same computer (BroadcastChannel).
+
+## How we used JetBrains tools
+_Empty until it is true. Copy from JETBRAINS-LOG.md: what the agent wrote, what a person changed, and one thing that went wrong. The planned part is a second analyst, in `analyst.js`. From the second match on, a fan can choose to be read by it. Our bench measures both analysts on the same virtual fans, and we report the numbers win or lose. The rest of the game, the bench included, was not written in a JetBrains tool, and we say so._
+
+## AI use
+The current code and this text were written with Claude (Anthropic, via Claude Code). The pictures are AI-generated. The game itself calls no AI model.
+
+## What is next
+Real people. Ten fans, one match each: how often they are read, whether they peek, and whether the crowd laughs.
+
+## How the entry lines up with the judging
+The JetBrains post lists five things: use of JetBrains tools, design, the problem solved, originality, and how clearly the project is shown. We could not open the original page again on December 24 or 25, so check the wording on Devpost before submitting.
+
+## Demo video script (2:50)
+Film real matches and use what happens. Do not stage a result. If the fan is never read, that is the video.
+
+| Time | Picture | Voice |
+|---|---|---|
+| 0:00-0:12 | From inside the crowd. The call goes up: "Next push: BOT", and why. People cover their mouths. The fan has their back to it. They press BOT. CALLED IT, with BOT and BOT side by side. The crowd goes off | "Everyone here knew. The fan didn't." |
+| 0:12-0:22 | Title. Then the fan turns their back to the screen | "Cloud9 scouts its opponents. Now it's your turn." |
+| 0:22-0:35 | The counts going up on the big screen. The hall goes dark, then the 9 | "Eight picks to learn you. They call the ninth." |
+| 0:35-1:15 | Picks 9 to 16, filmed from the crowd, uncut | (the crowd only) |
+| 1:15-1:35 | The peek. Fan's screen first, then the big screen: "They know you peeked" | "One look. And they all know." |
+| 1:35-1:55 | The fan turns around for the replay, then the report next to chance | (the fan's own reaction) |
+| 1:55-2:20 | WebStorm, one screen recording: the task, a round that got worse, "A or B, and why?", the person's answer, the test run | Say what the agent did, what it got wrong and what the person chose. **Only after this work exists.** |
+| 2:20-2:32 | The report. "Again, read by the analyst built in WebStorm." Then both scores side by side, whatever they are | "Same fan, two analysts." **Only after the second analyst exists.** |
+| 2:32-2:42 | Terminal: `node sim.js`, die row, then home-lane row (33.4%, 61.1%) | "A die gets read one time in three. A virtual fan with a home lane, almost twice as often." |
+| 2:42-2:50 | Next fan steps up. The screen changes behind them | "Your turn." |

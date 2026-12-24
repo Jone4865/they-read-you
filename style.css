@@ -1,0 +1,187 @@
+:root{--hall:#1d2636;--ink:#11151d;--led:#ffe14d;--read:#ff5a36;--thru:#2fc58d;--paper:#f6f3ea;--cond:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--hall);color-scheme:dark}
+body{margin:0;color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,p,ol{margin:0;padding:0}ol{list-style:none}
+[hidden]{display:none!important}
+button{font:700 17px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;border:0;border-radius:10px;padding:14px 20px;min-height:48px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--led);outline-offset:3px}
+.go{background:var(--led)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.scene{position:relative;height:100vh;height:100dvh;min-height:520px;overflow:hidden;background:var(--hall)}
+.art,.art svg,.art img{position:absolute;inset:0;width:100%;height:100%}
+.art img{object-fit:cover}
+
+/* seen from the crowd */
+#behind{container-type:size}
+#behind .art,.led{left:50%;top:50%;right:auto;bottom:auto;translate:-50% -50%}
+#behind .art{width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh)}
+.led{--w:max(100cqw,177.78cqh);position:absolute;width:calc(var(--w)*.5467);height:calc(var(--w)*.255);margin-top:calc(var(--w)*-.1225);display:grid;place-items:center;align-content:center;background:var(--led);color:var(--ink);border-radius:4px;overflow:hidden;text-align:center}
+.led span{font:800 calc(var(--w)*.028)/1 var(--cond)}
+.led b{font:900 min(calc(var(--w)*.17),42cqw)/.95 var(--cond);letter-spacing:-.02em}
+.led i{font:800 min(calc(var(--w)*.024),5.4cqw)/1.15 var(--cond);font-style:normal;max-width:min(94%,92cqw);min-height:1.15em;margin-top:.35em;text-wrap:balance}
+.led em{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:calc(min(var(--w),200cqw)*.012);font:900 min(calc(var(--w)*.085),17cqw)/1 var(--cond);font-style:normal;white-space:nowrap;color:#fff;opacity:0}
+.led.done em{opacity:1;animation:slam .22s;background:#fff;color:var(--ink)}
+.led.t em,.led.froze em{background:var(--read);color:#fff}.led.y em{background:var(--thru);color:#fff}
+.led em strong{font:inherit}/* what was called and where the fan went, side by side over the fan's head */
+.led ul{margin:0;padding:0;list-style:none;display:flex;justify-content:center;gap:calc(min(var(--w),160cqw)*.075)}.led ul:empty{display:none}.led ul li{font:800 min(calc(var(--w)*.027),6cqw)/1 var(--cond)}.led ul li b{font-size:min(calc(var(--w)*.125),23cqw);line-height:.92}
+.led.flip em,.led.stay em{font-size:min(calc(var(--w)*.07),13.5cqw)}.led.told em{font-size:min(calc(var(--w)*.075),13.5cqw)}
+.led ol{display:grid;grid-template-columns:repeat(3,auto);gap:0 calc(min(var(--w),160cqw)*.045)}
+.led li{font:800 calc(min(var(--w),150cqw)*.036)/1 var(--cond)}.led li b{display:block;font-size:calc(min(var(--w),150cqw)*.1)}
+/* the fan took the peek: the call stays up, the line above it changes */
+.led.peek span{background:var(--ink);color:var(--led);padding:.18em .5em;font-size:min(calc(var(--w)*.045),8cqw)}.led.peek b{font-size:min(calc(var(--w)*.142),38cqw)}.led.peek i{margin-top:.12em} /* two lines of reason stay above the head */
+.led.off{background:#0b0e15;color:var(--led)}.led.off span{font-size:min(calc(var(--w)*.06),10.5cqw)}.led.off:has(ol:not([hidden])) span{font-size:min(calc(var(--w)*.032),7cqw);margin-bottom:.3em}
+/* a whole sentence on the dark screen */
+.led.yours span{font-size:min(calc(var(--w)*.04),7.4cqw)!important;line-height:1.08;max-width:min(88%,90cqw);text-wrap:balance}.led.yours b{font-size:calc(var(--w)*.13)}
+/* the screen in the picture: 1224 x 690 of 2048, with the fan's head over its lower edge */
+.pic .led{width:calc(var(--w)*.598);height:calc(var(--w)*.337);margin:calc(var(--w)*-.0913) 0 0 calc(var(--w)*.003);padding-bottom:calc(var(--w)*.07);border-radius:0}
+.pic .led em{padding-bottom:calc(var(--w)*.07)}
+.pic .led.off{background:none}
+/* pick nine: the hall goes dark for a moment, then the number */
+.led.nine b{font-size:calc(var(--w)*.25);animation:nine 1.4s both}@keyframes nine{0%,22%{opacity:0;transform:scale(1.5)}34%,to{opacity:1;transform:none}}
+#behind:has(.led.nine) .art:not(.cut){filter:brightness(.42)}
+/* the crowd's faces, close up */
+.cut{display:none}.cut.on{display:block;overflow:hidden}#behind .cut{width:100%;height:100%}
+.cut img,.cut svg{transform:scale(2.3);transform-origin:0 66%}
+@media (max-aspect-ratio:1/1){.cut img{transform:translateY(-100px);object-position:15% 50%}.cut svg{transform:none}}
+/* The front of the crowd is drawn in the same left to right order as its back. Facing us, that order has to turn round,
+   so every picture of their faces is mirrored here, all of them together. The words on top are turned back */
+#fanArt,#cut{scale:-1 1}.cut b{scale:-1 1}
+/* keeping quiet: far enough back to see the hands over the mouths */
+.cut img.i-wait{transform:scale(1.45);transform-origin:100% 78%}
+/* somebody told: the whole row looks at the one who did it. The words stay above their heads */
+.cut img.i-told{transform:none;object-position:50% 40%}.cut.told .i-told{opacity:1}
+.cut b{display:none}.cut.told b{display:block;position:absolute;left:0;right:0;top:calc(max(56.25cqw,100cqh)*.17 - (max(56.25cqw,100cqh) - 100cqh)*.4);translate:0 -50%;text-align:center;white-space:nowrap;font:900 min(calc(max(100cqw,177.78cqh)*.115),12cqw)/1 var(--cond);color:var(--led);animation:slam .22s}
+/* upright: the panel is taller, so the row moves up until the hands over the mouth are clear of it */
+@media (max-aspect-ratio:1/1){.cut img.i-told{transform:translateY(-130px);object-position:50% 50%}.cut.told b{top:max(calc(100cqh*.17 - 60px),44px)}}
+/* the fan's three poses. The pieces are 250 x 300 of 1600 x 900 */
+.art img.pose{inset:auto;left:42.5%;top:48.889%;width:15.625%;height:33.333%;opacity:0}.fancut .p-fan{opacity:1}
+[data-fan=peek] .p-peek,[data-fan=hold] .p-hold{opacity:1!important}[data-fan=peek] .p-fan,[data-fan=hold] .p-fan{opacity:0!important}
+@keyframes slam{from{transform:scale(1.5);opacity:0}}
+/* where to stand, written on the picture itself */
+.spots{--w:max(100cqw,177.78cqh);position:absolute;left:50%;top:50%}
+.spots p{position:absolute;white-space:nowrap;font:800 min(calc(var(--w)*.022),6cqw)/1 var(--cond);background:var(--led);color:var(--ink);border-radius:6px;padding:.45em .6em;box-shadow:0 0 0 3px var(--ink)}
+.spots .you{left:calc(var(--w)*.065);top:calc(var(--w)*.06)}.spots .them{background:#fff;right:calc(var(--w)*.13);top:calc(var(--w)*.085)}
+@media (max-aspect-ratio:1/1){.spots .them{display:none}}
+@media (max-aspect-ratio:1/1) and (min-width:600px){.spots p{font-size:min(calc(var(--w)*.022),3.3cqw)}} /* the longest label fits next to the fan */
+@media (max-aspect-ratio:1/1) and (max-width:599px){.spots .you{left:0;translate:-50% 0;top:calc(var(--w)*-.02)}}
+/* the crowd's part, in the big screen window */
+.task{display:none}
+.onlybig .task{position:absolute;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:4px 24px;align-items:center;padding:clamp(12px,2.2vh,30px) clamp(16px,2.4vw,48px);min-height:clamp(76px,13vh,190px)}
+#taskText,#cap,#note,#ask,.ninth strong{text-wrap:balance}.task p{font:800 clamp(17px,2vw,40px)/1.1 var(--cond)}#taskText{font-size:clamp(28px,4vw,92px);text-align:center;color:var(--led)}#taskScore{text-align:right}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 24px;background:var(--ink);display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center}
+#dockText:empty{display:none}/* said from the first moment on: the fan in this one is not a person */
+.dock button:disabled{opacity:.45}
+.dock.front #dockText{grid-column:1/-1;grid-row:3;font-size:16px;font-weight:600;min-height:0;color:#c9d0dc}
+/* the front page: what is happening in the picture, then the game in one line */
+#cap{grid-column:1/-1;margin:-22px -24px 6px;padding:12px 24px;background:#0b0e15;color:var(--led);font:800 clamp(25px,2.7vw,38px)/1.15 var(--cond);min-height:0}
+.dock #tag{font-size:clamp(20px,2vw,30px);font-weight:800}
+h1{font:900 46px/1 var(--cond);letter-spacing:-.01em}
+.dock p{font:700 clamp(20px,2.1vw,27px)/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:1.25em}
+
+/* the people */
+.body .up,.body .shut,.body .m-hold,.body .m-laugh,.body .m-cheer{display:none}
+.hold .m-wait,.laugh .m-wait,.cheer .m-wait,.laugh .hush,.cheer .hush,.laugh .look,.cheer .shut{display:none}
+.hold .m-hold,.laugh .m-laugh,.laugh .shut,.cheer .m-cheer,.cheer .up{display:inline}
+.wait .body{animation:sway 1.9s var(--d) infinite ease-in-out}
+.laugh .body{animation:laugh .32s var(--d) infinite alternate ease-in-out}
+.cheer .body{animation:jump .42s var(--d) infinite alternate cubic-bezier(.3,0,.5,1)}
+@keyframes sway{50%{transform:translateY(4px) rotate(.7deg)}}
+@keyframes laugh{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(12px) rotate(3deg)}}
+@keyframes jump{to{transform:translateY(-34px)}}
+.fists{visibility:hidden}.led.y~.fists,.led.flip~.fists,.led.stay~.fists{visibility:visible}
+.art img{opacity:0}.art img:only-child,.wait .i-wait,.hold .i-wait,.laugh .i-laugh,.cheer .i-cheer{opacity:1}
+
+/* what the fan sees */
+#fan{display:grid;grid-template-rows:auto 1fr auto}
+#fan{--ph:262px}#fan .art{bottom:auto;height:calc(100% - var(--ph))}
+.hud{position:relative;display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:8px clamp(12px,4vw,44px);padding:12px 16px 6px}
+.part{font:800 22px/1 var(--cond);background:var(--ink);border-radius:8px;padding:9px 14px;text-align:center;min-width:176px}
+.cnt{font:800 20px/1 var(--cond);background:var(--ink);border-radius:8px;padding:8px 12px;text-align:center}
+.cnt b{font-size:28px;font-variant-numeric:tabular-nums}.cnt.t b{color:var(--read)}.cnt.y b{color:var(--thru)}
+#pips{display:flex;gap:6px;grid-column:1/-1;justify-content:center}#pips li{width:18px;height:18px;border-radius:50%;background:#fff3;border:3px solid var(--ink)}
+#pips .t{background:var(--read)}#pips .y{background:var(--thru)}#pips .n{background:#8b95a5}#pips .seen{background:var(--led)}#pips .now{background:#fff}
+.note{position:relative;align-self:start;justify-self:center;background:#fff;color:var(--ink);font-weight:700;border-radius:8px;padding:8px 14px;margin:4px 16px;text-align:center}
+.note:empty{visibility:hidden}
+.reveal{position:absolute;left:0;right:0;top:92px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 34px;padding:14px 20px;background:var(--led);color:var(--ink);animation:drop .2s cubic-bezier(.2,.9,.3,1.2);z-index:2}
+.reveal p{font:800 30px/1 var(--cond);display:flex;align-items:center;gap:14px}.reveal b{font:900 92px/.9 var(--cond)}
+.reveal strong{font:900 64px/1 var(--cond);color:#fff;border-radius:8px;padding:8px 20px 10px}
+.reveal.t strong{background:var(--read)}.reveal.y strong{background:#128a5c}.reveal.n strong{background:var(--ink)}
+@keyframes drop{from{transform:translateY(-60px) scale(1.06);opacity:0}}
+/* alone: eight empty boxes that fill with the fan's own picks */
+#pips.notes{gap:5px}#pips.notes li{width:42px;height:27px;border-radius:7px;border-width:2px;font:800 16px/23px var(--cond);text-align:center;color:var(--ink)}
+#pips.notes .now{background:#fff3;border-color:#fff}#pips.notes .seen{animation:note .22s}@keyframes note{from{transform:translateY(16px) scale(1.5);opacity:0}}
+#fan.alone .phone{grid-template-rows:12px auto 1fr;padding-bottom:16px}#fan.alone #heard{display:none}
+/* the screen behind the fan lights the crowd when a call goes up. Same light for every call */
+#fan .art{filter:brightness(.62)}#fan.lit .art{filter:none;animation:lit .45s}
+@keyframes lit{0%{filter:brightness(.62)}35%{filter:brightness(1.4)}}
+.phone{position:relative;height:var(--ph);background:var(--ink);padding:0 16px 10px;display:grid;grid-template-rows:12px auto 1fr 44px;gap:8px;justify-items:center}
+.bar{width:100%;height:12px;margin:0 -16px;justify-self:stretch}
+.bar i{display:block;height:100%;width:100%;background:var(--led);transform-origin:0 50%;transform:scaleX(0)}
+.bar i.run{animation:run var(--t,3s) linear forwards}
+@keyframes run{from{transform:scaleX(1)}80%{background:var(--led)}to{transform:scaleX(0);background:var(--read)}}
+.ask{font:800 24px/1.2 var(--cond);min-height:1.2em;text-align:center}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(760px,100%)}
+.picks button{font:900 58px/1 var(--cond);padding:0;border-radius:14px;touch-action:manipulation}
+.picks button:active{transform:translateY(3px)}
+.picks button:disabled{opacity:.25;cursor:default}.picks button.on{opacity:1;background:var(--led)}
+#rvSmall:empty,#rvCall:empty{display:none}
+#still{width:min(420px,100%);align-self:center;background:var(--led)}
+#reopen{background:var(--led)}.two-up{grid-template-columns:1fr 1fr}.two-up button{font-size:clamp(30px,5vw,44px)}
+#heard{grid-row:4;min-height:44px;padding:0 18px;background:none;color:#fff;border:2px solid #5d6778;font-size:16px}
+
+/* coach card */
+#card{outline:0;background:var(--hall);min-height:100vh;padding:28px 16px 48px}
+.paper{max-width:820px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:14px;padding:26px clamp(18px,4vw,44px) 26px}
+.over{font:800 21px/1.15 var(--cond);color:#3c4350}
+h2{font:900 clamp(44px,8vw,76px)/1 var(--cond);letter-spacing:-.02em;margin:6px 0 16px}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px}
+.strip li{border-radius:8px;padding:8px 2px 7px;text-align:center;font:900 24px/1 var(--cond);color:#fff;background:#128a5c}.strip .t{background:#d63c1b}.strip .n{background:#6a7281}
+.strip i{display:block;font:700 13px/1 system-ui,sans-serif;margin-bottom:6px}.strip small{display:block;font:600 13px/1.2 system-ui,sans-serif;margin-top:5px}
+.luck{font-size:19px;font-weight:600;margin:0 0 10px}
+.strip .p{box-shadow:inset 0 -7px var(--led)}.strip li{padding-bottom:14px}
+.key{margin:0 0 22px;font-size:16px}.key i{display:inline-block;width:26px;height:7px;background:var(--led);outline:1px solid #0003;margin-right:9px;vertical-align:middle}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:18px 30px;margin-bottom:24px}
+/* the report ends on pick nine */
+.ninth{display:flex;align-items:center;gap:clamp(14px,3vw,28px);background:var(--ink);color:#fff;border-radius:12px;padding:16px clamp(16px,3vw,28px);margin:0 0 24px}
+.ninth b{font:900 clamp(74px,14vw,124px)/.8 var(--cond);color:var(--led)}.ninth strong{display:block;font:900 clamp(25px,4.6vw,40px)/1.08 var(--cond)}.ninth span{display:block;margin-top:6px;font-weight:600}
+/* the score against chance */
+.gauge{margin:0 0 14px}.track{position:relative;height:26px;background:#ddd8ca;border-radius:6px}.track i{display:block;height:100%;min-width:3px;background:var(--read);border-radius:6px}
+.track u{position:absolute;left:33.33%;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--ink)}
+.gauge p{position:relative;height:1.5em;margin-top:10px;font:800 20px/1.2 var(--cond)}.gauge span{position:absolute;left:33.33%;translate:-50% 0;white-space:nowrap}.gauge b{position:absolute;right:0;font-weight:900}
+.gone{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--led);border-radius:10px;padding:10px 14px;margin:12px 0;font-weight:700}
+.left{font-weight:700;margin-bottom:14px}.left:empty{display:none}
+h3{margin:0 0 4px;font:800 18px/1.2 var(--cond);color:#5d6470}
+.fact{font:800 clamp(21px,2.6vw,25px)/1.24 var(--cond)}.odds{color:#4b525d;margin-top:6px;font-size:15px}
+.use{font-weight:600;margin-bottom:18px}.booth{margin-top:22px}.booth~button{margin-top:12px}
+#builtList li{margin:10px 0}#builtList small{display:block;color:#4b525d;font-size:14px}
+#versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}#versus p{background:#fff;border-radius:10px;padding:10px 16px}#versus span{display:block;color:#4b525d}#versus b{font:900 44px/1 var(--cond)}#versus em{grid-column:1/-1;font-style:normal;font-weight:700}
+.paper a{color:#0a4aa3}
+.paper button{background:#fff;border:2px solid var(--ink)}.paper .go{background:var(--led)}
+.fine{font-size:14px;color:#4b525d;margin:16px 0}
+details{border-top:1px solid #cfcabb;padding:3px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}details p{margin:8px 0;font-size:15px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 10px 6px 0;border-top:1px solid #d9d4c6;vertical-align:top}td small{display:block;color:#4b525d}
+code{font-size:.92em;overflow-wrap:anywhere}
+
+/* the big screen as its own window */
+.onlybig #fan,.onlybig #card{display:none!important}
+.onlybig .dock{display:none}
+
+@media (max-width:900px){
+  .dock{grid-template-columns:1fr;gap:10px;padding:18px 16px 20px}h1{font-size:42px}
+  .dock .row button{flex:1}.dock p{min-height:2.5em}#cap{margin:-18px -16px 4px;padding:10px 16px}.dock #tag,.dock #cap{min-height:0}
+  .reveal b{font-size:clamp(34px,11.5vw,70px)}.reveal strong{font-size:clamp(19px,6.1vw,44px);padding:6px 9px 7px;white-space:nowrap}.reveal p{font-size:clamp(13px,3.7vw,22px);gap:7px;white-space:nowrap}.reveal{flex-wrap:nowrap;gap:9px;padding:10px 8px}
+}
+@media (max-width:599px){.dock #cap{min-height:calc(2.3em + 20px)}}
+@media (max-width:760px){
+  .ask{font-size:18px}.two{grid-template-columns:1fr}
+  #fan{--ph:248px}.hud{gap:8px 6px;padding:10px 8px 4px;grid-template-columns:1fr auto 1fr}.cnt{font-size:14px;padding:6px 4px}.cnt b{font-size:24px;display:block}.part{font-size:17px;min-width:118px;padding:9px 8px}
+  .reveal{top:100px}.note{font-size:15px;padding:7px 11px}.gauge p{font-size:17px}
+  .onlybig .task{grid-template-columns:1fr 1fr}#taskText{grid-column:1/-1;grid-row:1}
+  #pips{gap:5px}#pips li{width:13px;height:13px;border-width:2px}#pips.notes{gap:4px}#pips.notes li{width:38px}
+  .picks button{font-size:46px}
+  .strip{gap:4px}.strip li{font-size:18px}.strip small{font-size:11px}
+  .paper .row button{flex:1 1 100%}
+}
+@media (max-height:620px){#fan{--ph:220px}.picks button{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.body,.led em,.led.nine b,.cut b,.reveal,#pips .seen,#fan.lit .art{animation:none!important}}

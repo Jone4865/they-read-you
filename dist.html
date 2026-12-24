@@ -393,7 +393,7 @@ const EXPERTS = [
     }, why(h, s) {
       const k = off(h[h.length-1].pick, s);
       let c = 0; for (let i = 1; i < h.length; i++) if (off(h[i-1].pick, h[i].pick) === k) c++;
-      const word = k === 0 ? '~stayed put ' : k === 1 ? '~moved in the order ' + ring(0, 1, 3) + ' ' : '~moved in the order ' + ring(2, -1, 3) + ' ';
+      const word = k === 0 ? '~stayed put ' : k === 1 ? '~moved down the map (' + ring(0, 1, 4) + ') ' : '~moved up the map (' + ring(2, -1, 4) + ') '; /* the same words the report uses */
       return [word + times(c, h.length - 1) + '.', c, h.length - 1];
     } },
   { id: 'after-lane', p(h) { return follow(h, 1); }, why(h, s) { return whyFollow(h, s, 1); } },

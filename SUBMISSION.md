@@ -28,7 +28,7 @@ Open the link. It needs a mouse, a touch screen or the T, M and B keys.
 1. **You are in the crowd.** Press "Let the fan pick" twice, or "Skip, my turn".
 2. **Press "Start"**, after "Step up" if you watched first. Pick a lane eight times. There is no timer yet.
 3. **From pick nine you have three seconds.** Somewhere in there you get one peek. Take it or leave it.
-4. **Read your report,** and put three letters on today's board.
+4. **Read your report,** and put three letters on today's board. Then press "Again. It remembers you".
 
 For the booth version, press "Open the big screen" before you start, move the new window to a second display or beside the first, and let somebody else watch it. That window gets the calls. Yours does not. There is nothing to install and no login.
 
@@ -36,7 +36,8 @@ For the booth version, press "Open the big screen" before you start, move the ne
 - **The queue has a job.** They know the answer before the fan does, and they have to keep quiet.
 - **It explains scouting by doing it to you.** The big screen opens with "Cloud9 scouts its opponents. Next up: this fan." and tells the crowd "You're the scouts." First they watch, then they use it. Cloud9 writes that its League of Legends data platform enabled "real-time opponent scouting and strategy development" ([Cloud9 case study](https://cloud9.gg/case-study/microsoft-case-study/)). How this game reads you is our own simple version, not Cloud9's method.
 - **A visitor who is alone still gets the joke.** They sit in the crowd before they stand in front of it. While they make their first eight picks, they see each one being written down.
-- **It fits a queue.** About 48 seconds for a quick fan and 91 for a slow one, then a replay of 16 to 19 seconds in the matches we timed. The report goes back to the start by itself 20 seconds after the last touch.
+- **There is a reason to go again.** "Again. It remembers you" skips the watching and calls from the first pick. The report then puts both scores side by side and says whether the habit it named last time is still there. Not repeating yourself while somebody reads you is something players have to do too. We have not measured whether anyone gets better at it.
+- **It fits a queue.** About 48 seconds for a quick fan and 91 for a slow one, then a replay of 15 to 20 seconds. The report goes back to the start by itself 20 seconds after the last touch.
 - **It stops people walking by.** While nobody is playing, the big screen repeats a 15-second preview: the 9, the call, the crowd covering their mouths, the fan's pick, then the laugh or the cheer. After it comes one line of the booth's own, such as what is on today. Staff change it in `booth.js`. If it is empty or broken, our own words are there instead, so the screen is never blank.
 - **There is something to beat.** A fan can put three letters on today's board, "Hardest to read today". Between fans the big screen shows the five who were read the least. The board is kept on the laptop, so it works and updates without Wi-Fi, and it starts empty every day. Only a first match counts, a peek is marked, and ties share a place. Eight calls are few, so the page says that part of a good place is luck. Staff can take a row off.
 - **The hundredth fan gets the same game as the first.** `soak.html` plays 100 fans in a row on the real page, both screens, without a reload. Every fan started from the same clean screens, and the last 20 got their answers as fast as the first 20 ([numbers](MEASUREMENTS.md#a-day-of-fans-in-a-row)).

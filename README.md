@@ -10,6 +10,8 @@ At a booth, press "Skip, my turn", then "Open the big screen", and drag the new 
 
 To put the booth's name and today's programme on the waiting big screen, change the one line in `booth.js` and keep that file next to `dist.html`. Without it the screen shows our own words.
 
+The report offers "Again. It remembers you". That match skips the watching and calls from the first pick, and its report puts both scores side by side and says whether the habit it named last time is still there.
+
 After a first match a fan can put three letters on today's board. Between fans the big screen shows the five who were read the least. The board is kept in this browser only and starts empty every day. Staff can take a row off at the bottom of any report.
 
 Either window can be closed or reloaded. The big screen comes back to the same moment of the match. If it stays closed, the match waits and offers to open it again. If the laptop page is reloaded, both go back to the start.

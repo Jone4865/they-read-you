@@ -65,6 +65,10 @@
       <p class="luck" id="luck"></p>
       <p class="left" id="left"></p>
       <p class="left" id="stood"></p>
+      <!-- today's board: three letters, kept on this laptop, for one day -->
+      <form class="board" id="board" hidden><label for="letters">Three letters for today's board</label><div><input id="letters" maxlength="8" size="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC"><button class="go">Put it up</button></div></form>
+      <p class="left" id="boardSay" role="status"></p>
+      <ol class="today" id="today" hidden></ol>
       <ol class="strip" id="strip"></ol>
       <p class="key" id="basis"></p>
       <div class="two">
@@ -93,7 +97,8 @@
       </details>
       <details id="built" hidden><summary>How we used JetBrains tools</summary><ol id="builtList"></ol></details>
       <h3 class="booth">At a booth</h3>
-      <p>One laptop, one big screen behind the fan, no internet. The fan picks by touch or with the <span id="keys"></span> keys. <span id="boothTime"></span> If nobody touches the laptop, it goes back to the start by itself.</p>
+      <p>One laptop, one big screen behind the fan, no internet. The fan picks by touch or with the <span id="keys"></span> keys. <span id="boothTime"></span> If nobody touches the laptop, it goes back to the start by itself. Three letters put a fan on today's board, which the big screen shows between fans.</p>
+      <details id="staff" hidden><summary>Today's board, for staff</summary><p>It stays on this laptop and starts empty every day. These rows are on the big screen. Take one off if the letters are not nice.</p><ul id="staffList"></ul></details>
       <button type="button" id="second">Open the big screen in a second window</button>
       <p class="fine" id="secondNote" role="status"></p>
     </div>
@@ -104,6 +109,7 @@
 <script src="rules.js"></script>
 <script src="bots.js"></script>
 <script src="room.js"></script>
+<script src="board.js"></script>
 <script src="scene.js"></script>
 <script src="analyst.js"></script>
 <script src="app.js"></script>

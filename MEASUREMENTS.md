@@ -22,6 +22,21 @@ The last three columns are simpler methods on the same picks. "Most-used lane" a
 - **What the report says.** In 20,000 die-roller matches the big line named a habit in 8.7%. In the rest it named none, and the strongest count was a small line that starts with "Faint hint". In a rematch it is 6.0%. After a rematch 0.9% were told the habit is "Still there".
 - **Eight calls is a small sample.** Chance alone reads a fan 4 or more times in 26% of matches.
 
+## A day of fans in a row
+`soak.html` opens the real page twice, as the laptop and as the big screen, and plays 100 fans one after another without a reload. Only the waiting is shortened, 100 times. Each fan picks at random, some peek, and every one of them puts three letters on today's board. Run on December 25 in Chrome on a four-core Mac mini with 8 GB. It took 71 seconds.
+
+| | Fans 1 to 20 | Fans 81 to 100 |
+|---|---|---|
+| From a press until the laptop page has changed, middle value | 0.4 ms | 0.3 ms |
+| The same, slowest | 3.2 ms | 1.8 ms |
+| From a press until the big screen has changed, middle value | 0.8 ms | 0.7 ms |
+| The same, slowest | 21.5 ms | 4.3 ms |
+| Elements on both screens together, most | 603 | 603 |
+| Memory in use, middle value | 9.2 MB | 9.3 MB |
+
+- **What it checks for every fan:** at the first pick both screens show exactly what the first fan saw. All eight calls match their fingerprints. The board holds one row more, and both screens show the same five. After the report the laptop is back at the start. It found nothing wrong. A copy we broke on purpose, so that the old score stayed on the screen, was caught at the second fan.
+- **What it does not check:** a screen left on for a real day, a touch screen, heat, or the time the display needs to draw. The times above are for the page itself.
+
 ## The bench for a second analyst
 `analyst.js` is an empty place for a second analyst, and `node bench.js` measures it. **There is no result yet, because nobody has written that analyst.**
 

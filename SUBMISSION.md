@@ -23,12 +23,23 @@ Picks 9 to 16 are all called. Once in there, at a pick that changes every match,
 
 At the end the fan turns around, sees what the crowd saw, and gets a scouting report. Its first line is "Cloud9 scouts its opponents. This is yours." It puts the score next to plain chance. If a habit is clear, the report names it. If not, it does not make one up: "We watched 16 picks and still can't describe you." Either way it ends on the ninth: "At pick nine they called BOT. You went TOP."
 
+## How to try it
+Open the link. It needs a mouse, a touch screen or the T, M and B keys.
+1. **You are in the crowd.** Press "Let the fan pick" twice, or "Skip, my turn".
+2. **Press "Step up", then "Start".** Pick a lane eight times. There is no timer yet.
+3. **From pick nine you have three seconds.** Somewhere in there you get one peek. Take it or leave it.
+4. **Read your report,** and put three letters on today's board.
+
+For the booth version, press "Open the big screen" before you start, move the new window to a second display or beside the first, and let somebody else watch it. That window gets the calls. Yours does not. There is nothing to install and no login.
+
 ## Why it works at a booth
 - **The queue has a job.** They know the answer before the fan does, and they have to keep quiet.
 - **It explains scouting by doing it to you.** The big screen opens with "Cloud9 scouts its opponents. Next up: this fan." and tells the crowd "You're the scouts." First they watch, then they use it. Cloud9 writes that its League of Legends data platform enabled "real-time opponent scouting and strategy development" ([Cloud9 case study](https://cloud9.gg/case-study/microsoft-case-study/)). How this game reads you is our own simple version, not Cloud9's method.
 - **A visitor who is alone still gets the joke.** They sit in the crowd before they stand in front of it. While they make their first eight picks, they see each one being written down.
 - **It fits a queue.** About 48 seconds for a quick fan and 91 for a slow one, then a replay of 16 to 19 seconds in the matches we timed. The report goes back to the start by itself 20 seconds after the last touch.
 - **It stops people walking by.** While nobody is playing, the big screen repeats a 15-second preview: the 9, the call, the crowd covering their mouths, the fan's pick, then the laugh or the cheer. After it comes one line of the booth's own, such as what is on today. Staff change it in `booth.js`. If it is empty or broken, our own words are there instead, so the screen is never blank.
+- **There is something to beat.** A fan can put three letters on today's board, "Hardest to read today". Between fans the big screen shows the five who were read the least. The board is kept on the laptop, so it works and updates without Wi-Fi, and it starts empty every day. Only a first match counts, a peek is marked, and ties share a place. Eight calls are few, so the page says that part of a good place is luck. Staff can take a row off.
+- **The hundredth fan gets the same game as the first.** `soak.html` plays 100 fans in a row on the real page, both screens, without a reload. Every fan started from the same clean screens, and the last 20 got their answers as fast as the first 20 ([numbers](MEASUREMENTS.md#a-day-of-fans-in-a-row)).
 - **It is easy to run.** One laptop, one big screen, one file, no internet, three buttons. The fan picks on the laptop. The picture shows a phone, but there is no phone version.
 - **It puts itself back together.** Close or reload the big screen in the middle of a match and it comes back to the same moment. If it stays closed, the match waits before the next pick and says so. Reload the laptop and both screens go back to the start.
 
@@ -62,8 +73,13 @@ The current code and this text were written with Claude (Anthropic, via Claude C
 ## What is next
 Real people. Ten fans, one match each: how often they are read, whether they peek, and whether the crowd laughs.
 
-## How the entry lines up with the judging
-The JetBrains post lists five things: use of JetBrains tools, design, the problem solved, originality, and how clearly the project is shown. We could not open the original page again on December 24 or 25, so check the wording on Devpost before submitting.
+## Methodology
+1. **The problem we picked.** Being scouted is something fans hear about and never feel. We wanted one to feel it in about a minute, in front of people who know more than they do.
+2. **The match.** Picks 1 to 8 are only watched, picks 9 to 16 are called. A call goes up on the big screen 1.5 seconds before the fan can pick, and nowhere else. The fan then has 3 seconds.
+3. **The prediction.** Seven counters written by hand vote, and how much each one counts comes from this fan's own picks. No data from real people and no trained model.
+4. **Keeping it fair.** Call and reason are sealed before the pick. Peeked and scrapped picks are left out of the score, and the score always stands next to plain chance.
+5. **Measuring.** Seven virtual players, a fixed seed and three simpler methods on the same picks. Then a whole day of fans in a row on the real page. Both are in `MEASUREMENTS.md`, with the places where a simpler method beats ours.
+6. **What we took out.** An earlier version called from the first pick, with nothing to go on. Watching first made the calls mean something.
 
 ## Demo video script (2:50)
 Film real matches and use what happens. Do not stage a result. If the fan is never read, that is the video.
@@ -75,8 +91,8 @@ Film real matches and use what happens. Do not stage a result. If the fan is nev
 | 0:22-0:35 | The counts going up on the big screen. The hall goes dark, then the 9 | "Eight picks to learn you. They call the ninth." |
 | 0:35-1:15 | Picks 9 to 16, filmed from the crowd, uncut | (the crowd only) |
 | 1:15-1:35 | The peek. Fan's screen first, then the big screen: "They know you peeked" | "One look. And they all know." |
-| 1:35-1:55 | The fan turns around for the replay, then the report next to chance | (the fan's own reaction) |
+| 1:35-1:55 | The fan turns around for the replay, then the report next to chance. Three letters go in, and the big screen shows "Hardest to read today" | (the fan's own reaction) |
 | 1:55-2:20 | WebStorm, one screen recording: the task, a round that got worse, "A or B, and why?", the person's answer, the test run | Say what the agent did, what it got wrong and what the person chose. **Only after this work exists.** |
 | 2:20-2:32 | The report. "Again, read by the analyst built in WebStorm." Then both scores side by side, whatever they are | "Same fan, two analysts." **Only after the second analyst exists.** |
 | 2:32-2:42 | Terminal: `node sim.js`, die row, then home-lane row (33.4%, 61.1%) | "A die gets read one time in three. A virtual fan with a home lane, almost twice as often." |
-| 2:42-2:50 | Next fan steps up. The screen changes behind them | "Your turn." |
+| 2:42-2:50 | The Wi-Fi is switched off in the shot. The next fan steps up, and the screen changes behind them | "No internet. Next fan." |

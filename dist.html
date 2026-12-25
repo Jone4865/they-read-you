@@ -44,6 +44,11 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--led);outline-
 /* a whole sentence on the dark screen */
 .led.yours span{font-size:min(calc(var(--w)*.04),7.4cqw)!important;line-height:1.08;max-width:min(88%,90cqw);text-wrap:balance}.led.yours b{font-size:calc(var(--w)*.13)}
 /* the screen in the picture: 1224 x 690 of 2048, with the fan's head over its lower edge */
+/* today's board. The middle stays empty: the fan's head is there */
+.led.board{align-content:start;padding-top:calc(var(--w)*.014)}.led.board span{font-size:min(calc(var(--w)*.034),7cqw)!important}
+.led.board ol{grid-template-columns:1fr;width:min(94%,92cqw);gap:calc(var(--w)*.0035)}.led.board li{display:grid;grid-template-columns:1.3em 1fr auto;align-items:baseline;text-align:left;font:900 min(calc(var(--w)*.0345),7.6cqw)/1.05 var(--cond);padding:0 .3em;border-radius:4px}
+.led.board li b{display:inline;font-size:.8em;opacity:.75;letter-spacing:0}.led.board li strong{font:inherit;letter-spacing:.06em}.led.board li small{font:800 .8em/1 var(--cond)}.led.board li.me{background:var(--led);color:var(--ink)}
+.led.board i{display:none}
 .pic .led{width:calc(var(--w)*.598);height:calc(var(--w)*.337);margin:calc(var(--w)*-.0913) 0 0 calc(var(--w)*.003);padding-bottom:calc(var(--w)*.07);border-radius:0}
 .pic .led em{padding-bottom:calc(var(--w)*.07)}
 .pic .led.off{background:none}
@@ -149,6 +154,9 @@ h2{font:900 clamp(44px,8vw,76px)/1 var(--cond);letter-spacing:-.02em;margin:6px 
 .strip li{border-radius:8px;padding:8px 2px 7px;text-align:center;font:900 24px/1 var(--cond);color:#fff;background:#128a5c}.strip .t{background:#d63c1b}.strip .n{background:#6a7281}
 .strip i{display:block;font:700 13px/1 system-ui,sans-serif;margin-bottom:6px}.strip small{display:block;font:600 13px/1.2 system-ui,sans-serif;margin-top:5px}
 .luck{font-size:19px;font-weight:600;margin:0 0 10px}
+form.board{margin:18px 0}form.board label{display:block;font-weight:800;margin-bottom:6px}form.board div{display:flex;gap:10px}form.board input{font:900 28px/1 var(--cond);width:5.2em;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;text-transform:uppercase;letter-spacing:.12em;background:#fff;color:var(--ink)}form.board input::placeholder{color:#8b95a5}
+.today{list-style:none;margin:8px 0 20px;padding:0;max-width:420px}.today li{display:grid;grid-template-columns:2em 1fr auto;align-items:baseline;padding:6px 10px;border-bottom:1px solid #0002;font:800 20px/1.2 var(--cond)}.today li strong{letter-spacing:.06em}.today li.me{background:var(--led);border-radius:6px}
+#staffList{list-style:none;padding:0}#staffList li{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:420px;padding:4px 0}
 .strip .p{box-shadow:inset 0 -7px var(--led)}.strip li{padding-bottom:14px}
 .key{margin:0 0 22px;font-size:16px}.key i{display:inline-block;width:26px;height:7px;background:var(--led);outline:1px solid #0003;margin-right:9px;vertical-align:middle}
 .two{display:grid;grid-template-columns:1.15fr 1fr;gap:18px 30px;margin-bottom:24px}
@@ -253,6 +261,10 @@ code{font-size:.92em;overflow-wrap:anywhere}
       <p class="luck" id="luck"></p>
       <p class="left" id="left"></p>
       <p class="left" id="stood"></p>
+      <!-- today's board: three letters, kept on this laptop, for one day -->
+      <form class="board" id="board" hidden><label for="letters">Three letters for today's board</label><div><input id="letters" maxlength="8" size="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC"><button class="go">Put it up</button></div></form>
+      <p class="left" id="boardSay" role="status"></p>
+      <ol class="today" id="today" hidden></ol>
       <ol class="strip" id="strip"></ol>
       <p class="key" id="basis"></p>
       <div class="two">
@@ -281,7 +293,8 @@ code{font-size:.92em;overflow-wrap:anywhere}
       </details>
       <details id="built" hidden><summary>How we used JetBrains tools</summary><ol id="builtList"></ol></details>
       <h3 class="booth">At a booth</h3>
-      <p>One laptop, one big screen behind the fan, no internet. The fan picks by touch or with the <span id="keys"></span> keys. <span id="boothTime"></span> If nobody touches the laptop, it goes back to the start by itself.</p>
+      <p>One laptop, one big screen behind the fan, no internet. The fan picks by touch or with the <span id="keys"></span> keys. <span id="boothTime"></span> If nobody touches the laptop, it goes back to the start by itself. Three letters put a fan on today's board, which the big screen shows between fans.</p>
+      <details id="staff" hidden><summary>Today's board, for staff</summary><p>It stays on this laptop and starts empty every day. These rows are on the big screen. Take one off if the letters are not nice.</p><ul id="staffList"></ul></details>
       <button type="button" id="second">Open the big screen in a second window</button>
       <p class="fine" id="secondNote" role="status"></p>
     </div>
@@ -997,6 +1010,41 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 })(this);
 </script>
 <script>
+/* Today's board: who was read the least. Rules only, no DOM. It lives on the booth's laptop and needs no network. */
+(function (root) {
+'use strict';
+const MIN = 6, SHOW = 5, KEEP = 500, KEY = 'they-read-you-board';
+/* three letters, the way arcade machines did it. Any alphabet */
+const letters = text => (String(text === undefined || text === null ? '' : text).normalize('NFC').toUpperCase().match(/[\p{L}\p{N}]/gu) || []).slice(0, 3).join('');
+const dayOf = t => { const d = new Date(t), two = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); };
+const whole = n => Number.isInteger(n) && n >= 0;
+/* only a first match counts: in a rematch the analyst already knows the fan, so the scores do not compare */
+function check(e) {
+  if (e.number !== 1) return 'rematch';
+  if (!whole(e.read) || !whole(e.counted) || e.read > e.counted || e.counted < MIN) return 'short';
+  return letters(e.name) ? 'ok' : 'noname';
+}
+function add(rows, e, day) {
+  if (check(e) !== 'ok') return rows;
+  const today = rows.filter(r => r.day === day), id = today.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+  return today.concat({ id, day, name: letters(e.name), read: e.read, counted: e.counted, peeked: !!e.peeked }).slice(-KEEP);
+}
+/* lowest share read first. If equal, more counted picks first. Still equal: the same rank, earlier entry first */
+function table(rows, day) {
+  const cmp = (a, b) => a.read * b.counted - b.read * a.counted || b.counted - a.counted;
+  const list = rows.filter(r => r.day === day).sort((a, b) => cmp(a, b) || a.id - b.id);
+  let rank = 0; return list.map((r, i) => { if (!i || cmp(list[i - 1], r)) rank = i + 1; return { rank, id: r.id, name: r.name, read: r.read, counted: r.counted, peeked: r.peeked }; });
+}
+const remove = (rows, id) => rows.filter(r => r.id !== id);
+/* what is stored may be missing, full or broken. The game goes on without it */
+const good = r => r && typeof r === 'object' && whole(r.id) && typeof r.day === 'string' && typeof r.name === 'string' && letters(r.name) === r.name && r.name && whole(r.read) && whole(r.counted) && r.counted >= MIN && r.read <= r.counted;
+function load(store) { try { const a = JSON.parse(store.getItem(KEY)); return Array.isArray(a) ? a.filter(good) : []; } catch (e) { return []; } }
+function save(store, rows) { try { store.setItem(KEY, JSON.stringify(rows)); return true; } catch (e) { return false; } }
+const api = { MIN, SHOW, KEY, letters, dayOf, check, add, table, remove, load, save };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Board = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
 /* The two drawings: the hall seen from the crowd, and the crowd seen from the stage.
    Pictures in window.ART replace them when present. The virtual crowd never hints at the call. */
 (function (root) {
@@ -1163,6 +1211,12 @@ function learn(n, of, tally) {
 }
 /* the beat before the first call: the hall goes dark, then a 9 */
 function nine() { led('9', '', ''); $('led').classList.add('nine'); }
+/* today's board: the five fans read the least, letters on the left and the count on the right, so the fan's head covers neither */
+const row = (r, me) => { const li = el('li', undefined, r.id === me ? 'me' : ''); li.append(el('b', String(r.rank)), el('strong', r.name), el('small', r.read + ' of ' + r.counted + (r.peeked ? ', peeked' : ''))); return li; };
+function ledBoard(top, me) {
+  led(null, '', 'Hardest to read today'); $('led').classList.add('board');
+  $('ledTally').hidden = false; $('ledTally').replaceChildren(...top.map(r => row(r, me)));
+}
 /* cut to the crowd's faces, or back (no argument) */
 const faces = m => { $('cut').setAttribute('class', 'art cut' + (m ? ' on ' + m : '')); const b = $('cut').querySelector('b'); if (b) b.textContent = m === 'told' ? WORD.told : ''; };
 let run = 0; /* a new screen cancels whatever the last one was waiting for */
@@ -1177,14 +1231,17 @@ const tell = text => { $(onlyBig ? 'taskText' : 'dockText').textContent = text; 
 const flipped = r => r.pick === r.call ? 'stay' : 'flip';
 
 const example = B.example();
+let best = [], bestDay = ''; /* on the big screen: the top of today's board, as the laptop last sent it */
+const fresh = () => best.length && bestDay === Board.dayOf(Date.now());
 
 /* The waiting big screen plays a short preview, over and over, and so does the laptop while a big screen is connected: a 9, the call goes up, the crowd
    keeps quiet, the fan picks, the crowd goes off. Less motion: one still picture that says the same */
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-const SHOWN = { nine: 1900, call: 2300, hush: 1400, back: 600, slam: 1000, faces: 1300, next: 2100, turn: 2300, booth: 4500 }; /* 15.2 seconds, and the booth's own line on the big screen */
+const SHOWN = { nine: 1900, call: 2300, hush: 1400, back: 600, slam: 1000, faces: 1300, next: 2100, turn: 2300, booth: 4500, board: 6000 }; /* 15.2 seconds, and the booth's own line on the big screen */
 async function reel(id, say) {
   const [hit, miss] = example;
-  if (calm.matches) { led(hit.call, '', undefined, hit.why); labels('You, back turned', 'Everyone else'); return say("The crowd can see the fan's next move. The fan can't."); }
+  const board = async () => { $('spots').hidden = true; ledBoard(best); say('Read the least at picks 9 to 16. A die: about 1 in 3.'); await wait(SHOWN.board, id); };
+  while (calm.matches) { led(hit.call, '', undefined, hit.why); labels('You, back turned', 'Everyone else'); say("The crowd can see the fan's next move. The fan can't."); await wait(2 * SHOWN.board, id); if (onlyBig && fresh()) await board(); }
   for (;;) {
     nine(); say('Eight picks to learn you. They call the ninth.');
     await wait(SHOWN.nine, id);
@@ -1207,6 +1264,7 @@ async function reel(id, say) {
     faces(); led(null, '', 'Your turn'); say("Cloud9 scouts its opponents. Now it's your turn.");
     await wait(SHOWN.turn, id);
     if (onlyBig) { led(null, '', BOOTH.today); $('led').classList.add('yours'); say('One match takes about a minute.'); await wait(SHOWN.booth, id); }
+    if (onlyBig && fresh()) await board();
   }
 }
 const stepUp = ['Step up', () => { wake(); seat(); }, 'go'];
@@ -1277,7 +1335,7 @@ const radio = type => { if (channel) channel.postMessage({ type }); };
 function bigState(on) {
   clearTimeout(byeTimer); unanswered = 0;
   const changed = on !== bigOn; bigOn = on; bigWas = bigWas || on;
-  room.send({ type: on ? 'bigOn' : 'bigOff' }, 'host');
+  room.send({ type: on ? 'bigOn' : 'bigOff' }, 'host'); if (on) tellBoard();
   if (!changed) return;
   $('secondNote').textContent = on ? 'The big screen is connected. It gets the calls. This page does not.' : 'The big screen closed.';
   $('gone').hidden = on;
@@ -1395,7 +1453,7 @@ const fan = {
   nobig() { clearTimeout(nudge); state = 'nobig'; $('reveal').hidden = true; mood('fanArt', 'wait'); lit(false); bar(0); $('note').textContent = 'The big screen closed. The crowd sees nothing.'; $('ask').textContent = 'Open it and the match goes on from here'; panel('lost'); $('reopen').focus({ preventScroll: true }); },
   end(m) { final = m; state = 'end'; checks = m.log.filter(r => R.sha256(r.text) === hashes[r.round]).length; fill(m); rewind(m); },
   leaving(m) { leaveAt = performance.now() + m.ms; tick(); },
-  home() { clearTimeout(nudge); clearInterval(ticking); ticking = 0; state = 'idle'; preview(); }
+  home() { clearTimeout(nudge); clearInterval(ticking); ticking = 0; state = 'idle'; entry = null; tellBoard(); preview(); }
 };
 function pick(lane) {
   if (state === 'scout') { state = 'saw'; scoutLane = lane; picks().forEach(b => { b.disabled = true; b.className = +b.dataset.lane === lane ? 'on' : ''; }); send({ type: 'pick', n: scoutN, lane }); }
@@ -1476,6 +1534,7 @@ function fill(m) {
   $('left').textContent = [q.peeked ? 'You peeked at pick ' + q.peekNo + ', so it is left out. The big screen told everyone.' : m.offer ? 'You had one peek, at pick ' + m.offerNo + ', and never looked.' : '',
     q.heard.length ? 'You heard the crowd at pick' + (q.heard.length > 1 ? 's ' : ' ') + list(q.heard) + ', so ' + (q.heard.length > 1 ? 'they are' : 'it is') + ' left out.' : '',
     q.froze ? 'You froze ' + (q.froze === 1 ? 'once' : q.froze + ' times') + ', and that counts as read.' : ''].filter(Boolean).join(' ');
+  boardFor(m);
   $('strip').replaceChildren(...m.log.map(r => {
     const li = el('li', undefined, (!r.counted ? 'n' : r.read ? 't' : 'y') + (r.kind === 'pattern' && r.counted && r.pick !== null ? ' p' : ''));  // the yellow marks add up to the line under them
     li.append(el('i', String(r.no)), r.pick === null ? '–' : S[r.pick]);
@@ -1502,6 +1561,37 @@ function fill(m) {
   const stood = m.by === 'second' ? m.log.filter(r => r.by !== 'second').length : 0;
   $('stood').textContent = stood ? 'The first analyst stepped in for ' + many(stood, 'call', 'calls') + ', because the second one broke down.' : '';
 }
+
+/* ---------- today's board. The laptop keeps it, the big screen is sent the first five rows ---------- */
+const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+let rows = Board.load(store), entry = null, mine = 0;
+const today = () => Board.dayOf(Date.now()), table = () => Board.table(rows, today());
+const place = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const tellBoard = me => { if (channel) channel.postMessage({ type: 'board', day: today(), top: table().slice(0, Board.SHOW), me: me || 0 }); };
+function drawBoard() {
+  const t = table(), at = t.find(r => r.id === mine), show = t.slice(0, Board.SHOW);
+  $('today').hidden = !at; $('today').replaceChildren(...show.concat(at && !show.includes(at) ? [at] : []).map(r => row(r, mine)));
+  $('staff').hidden = !t.length;
+  $('staffList').replaceChildren(...show.map(r => { const li = el('li', r.name + ', ' + r.read + ' of ' + r.counted + ' '), b = el('button', 'Take it off'); b.type = 'button'; b.setAttribute('aria-label', 'Take ' + r.name + ' off the board'); b.addEventListener('click', () => { rows = Board.remove(rows, r.id); Board.save(store, rows); drawBoard(); tellBoard(); }); li.append(b); return li; }));
+  return at && { at, of: t.length, tied: t.some(r => r.id !== at.id && r.rank === at.rank) };
+}
+function boardFor(m) {
+  entry = { number: m.number, read: m.result.read, counted: m.result.counted, peeked: !!m.result.peeked }; mine = 0;
+  const why = Board.check(Object.assign({ name: 'A' }, entry));
+  $('letters').value = ''; $('board').hidden = why !== 'ok';
+  $('boardSay').textContent = why === 'short' ? 'Too few picks counted for today\'s board.' : why === 'rematch' ? 'Only a first match goes on today\'s board.' : '';
+  drawBoard();
+}
+$('letters').addEventListener('input', () => { if (!$('letters').matches(':placeholder-shown')) $('boardSay').textContent = ''; });
+$('board').addEventListener('submit', e => {
+  e.preventDefault(); if (!entry || mine) return;
+  const next = Board.add(rows, Object.assign({ name: $('letters').value }, entry), today());
+  if (next === rows) { $('boardSay').textContent = 'Type one to three letters first.'; $('letters').focus(); return; }
+  rows = next; mine = rows[rows.length - 1].id; Board.save(store, rows);
+  const p = drawBoard(); $('board').hidden = true; tellBoard(mine);
+  $('card').focus({ preventScroll: true });
+  $('boardSay').textContent = p.of === 1 ? 'You are the first one on it today.' : p.at.rank > Board.SHOW ? (bigOn ? 'You are on it. The big screen shows the first five.' : 'You are on it.') : (p.tied ? 'Tied for ' : 'You are ') + place(p.at.rank) + ' of ' + p.of + ' today. Read the least comes first, and part of it is luck.';
+});
 
 /* names on the page come from rules.js too */
 picks().forEach((b, i) => { b.textContent = S[i]; });
@@ -1564,6 +1654,7 @@ if (onlyBig) {
     const t = e.data.type; heardAt = performance.now();
     if (t === 'ping') return radio('bigHere');
     if (t === 'hello') return radio('bigReady');
+    if (t === 'board') { best = e.data.top; bestDay = e.data.day; if (e.data.me && big.shown) { ++run; ledBoard(best, e.data.me); task(best.some(r => r.id === e.data.me) ? 'This fan is on the board' : 'Read the least at picks 9 to 16', '', ''); } return; } /* never changes what a match is showing */
     const f = big[t]; if (typeof f === 'function') { if (t !== 'home') away = false; f(e.data); }
   };
   setInterval(() => { if (performance.now() - heardAt > 7000) leave(); }, 1000); /* the laptop went away without a word */

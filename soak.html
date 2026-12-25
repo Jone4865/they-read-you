@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A day at the booth, sped up</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:20px;max-width:1300px}iframe{border:1px solid #999;width:640px;height:380px}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 10px;text-align:right}th:first-child,td:first-child{text-align:left}.bad{color:#b00020;font-weight:700}</style>
+<h1>A day at the booth, sped up</h1>
+<p>Plays one fan after another on the real page, laptop and big screen together, without ever reloading. Only the waiting is shortened. It checks that every fan starts from the same clean screens, that everyone gets a place on today's board, and that the last fans get their answers as fast as the first. The board that was on this laptop is put back at the end.</p>
+<p>Serve this folder (<code>python3 -m http.server 8000</code>) and open <code>http://localhost:8000/soak.html?fans=100&amp;speed=40</code>.</p>
+<p id="now" role="status"></p><table id="out"></table><ul id="wrong"></ul>
+<iframe id="lap" title="Laptop"></iframe> <iframe id="big" title="Big screen"></iframe>
+<script>
+'use strict';
+const ask = new URLSearchParams(location.search), FANS = +ask.get('fans') || 100, SPEED = +ask.get('speed') || 40, PAGE = ask.get('page') || 'dist.html';
+const $ = id => document.getElementById(id), lap = $('lap'), big = $('big');
+const L = id => lap.contentDocument.getElementById(id), G = id => big.contentDocument.getElementById(id);
+const loaded = f => new Promise(ok => f.addEventListener('load', ok, { once: true }));
+/* the same fans every time */
+let s = 20270127; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+const fast = w => { const real = w.setTimeout.bind(w); w.setTimeout = (f, ms, ...a) => real(f, (ms || 0) / SPEED, ...a); };
+const nodes = d => d.getElementsByTagName('*').length, heap = () => performance.memory ? performance.memory.usedJSHeapSize / 1048576 : NaN;
+const mid = a => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)], worst = a => Math.max(...a);
+const fans = [], wrong = [];
+/* everything a new fan and a new crowd can see at the first pick */
+const clean = () => JSON.stringify({ laptop: [L('part').textContent, L('ask').textContent, L('note').textContent, L('sRead').textContent, L('sFooled').textContent, L('cntRead').style.visibility, L('reveal').hidden, [...L('pips').children].map(x => x.className + x.textContent)],
+  big: [G('ledSmall').textContent, G('ledTally').textContent, G('ledWhy').textContent, G('taskScore').textContent, G('led').className] });
+const KEY = 'they-read-you-board', kept = localStorage.getItem(KEY), putBack = () => { if (kept === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, kept); };
+window.addEventListener('pagehide', putBack);
+async function day() {
+  localStorage.removeItem(KEY); let named = 0;
+  lap.src = PAGE; await loaded(lap); fast(lap.contentWindow);
+  big.src = PAGE + '#big'; await loaded(big); fast(big.contentWindow);
+  let first = null, me = null, sent = 0, seen = 0;
+  const pause = ms => new Promise(ok => setTimeout(ok, ms));
+  while (!/connected/.test(L('secondNote').textContent)) await pause(20);
+  new big.contentWindow.MutationObserver(() => { if (sent && !seen) seen = performance.now(); }).observe(big.contentDocument.body, { subtree: true, childList: true, characterData: true, attributes: true });
+  const began = performance.now();
+  while (fans.length < FANS) {
+    await pause(2);
+    if (sent && seen) { me.big.push(seen - sent); sent = seen = 0; }
+    if (!L('behind').hidden) { /* waiting for a fan, or the replay */
+      const b = L('dockRow').querySelector('.go');
+      if (b && !me) b.click();
+      continue;
+    }
+    if (!L('card').hidden) { /* the report */
+      if (!me) continue;
+      if (!L('verdict').textContent) wrong.push('Fan ' + (fans.length + 1) + ': the report has no score');
+      if (!/^8 of 8/.test(L('sealCheck').textContent)) wrong.push('Fan ' + (fans.length + 1) + ': ' + L('sealCheck').textContent);
+      if (!L('board').hidden) {
+        L('letters').value = 'F' + String(fans.length % 100).padStart(2, '0'); L('board').querySelector('button').click(); named++;
+        const five = () => [...L('today').children].slice(0, 5).map(x => x.textContent).join('|'), there = () => [...G('ledTally').children].map(x => x.textContent).join('|');
+        for (let i = 0; i < 50 && five() !== there(); i++) await pause(10); /* the big screen is told, and shows the first five */
+        const on = JSON.parse(localStorage.getItem(KEY) || '[]').length, a = five(), b = there();
+        if (on !== named) wrong.push('Fan ' + (fans.length + 1) + ': the board holds ' + on + ' rows, not ' + named);
+        if (a !== b) wrong.push('Fan ' + (fans.length + 1) + ': the two screens show a different board: ' + a + ' / ' + b + ' / ' + G('led').className);
+      }
+      me.nodes = nodes(lap.contentDocument) + nodes(big.contentDocument); me.heap = heap(); fans.push(me); me = null; sent = seen = 0;
+      $('now').textContent = fans.length + ' of ' + FANS + ' fans, ' + Math.round((performance.now() - began) / 1000) + ' seconds';
+      L('fresh').click();
+      if (L('behind').hidden) wrong.push('Fan ' + fans.length + ': the laptop did not go back to the start');
+      continue;
+    }
+    if (!me) me = { lap: [], big: [], start: false };
+    if (!me.start && L('part').textContent === 'Pick 1 of 16' && /Watched 0/.test(G('ledSmall').textContent)) {
+      const c = clean(); me.start = true; first = first || c; if (c !== first) wrong.push('Fan ' + (fans.length + 1) + ' starts with something left over: ' + c);
+    }
+    const press = b => { const t = performance.now(); sent = t; seen = 0; b.click(); me.lap.push(performance.now() - t); };
+    if (!L('offer').hidden && L('fan').classList) { press(rnd() < .5 ? L('peek') : L('pass')); continue; }
+    if (!L('still').hidden) { L('still').click(); continue; }
+    const p = [...L('picks').children]; if (me.start && !L('picks').hidden && !p[0].disabled) press(p[Math.floor(rnd() * 3)]);
+  }
+  putBack();
+  const part = (from, to) => { const f = fans.slice(from, to), a = f.flatMap(x => x.lap), b = f.flatMap(x => x.big); return { fans: (from + 1) + ' to ' + to, laptop: mid(a), laptopWorst: worst(a), big: mid(b), bigWorst: worst(b), nodes: worst(f.map(x => x.nodes)), heap: mid(f.map(x => x.heap)) }; };
+  const n = Math.max(1, Math.round(FANS / 5)), rows = [part(0, n), part(FANS - n, FANS)], f = (v, d) => isNaN(v) ? 'not told' : v.toFixed(d);
+  $('out').innerHTML = '<tr><th>Fans</th><th>Press to answer, laptop</th><th>slowest</th><th>Press to change, big screen</th><th>slowest</th><th>Elements on both screens</th><th>Memory</th></tr>' + rows.map(r => `<tr><td>${r.fans}</td><td>${f(r.laptop, 1)} ms</td><td>${f(r.laptopWorst, 1)} ms</td><td>${f(r.big, 1)} ms</td><td>${f(r.bigWorst, 1)} ms</td><td>${r.nodes}</td><td>${f(r.heap, 1)} MB</td></tr>`).join('');
+  $('wrong').replaceChildren(...wrong.map(w => { const li = document.createElement('li'); li.className = 'bad'; li.textContent = w; return li; }));
+  $('now').textContent = `${FANS} fans in a row, no reload, ${Math.round((performance.now() - began) / 1000)} seconds at ${SPEED} times the speed. ${named} went on today's board. Problems found: ${wrong.length}.`;
+  window.SOAK = { fans: FANS, speed: SPEED, named, seconds: Math.round((performance.now() - began) / 1000), wrong, rows };
+}
+day().catch(e => { $('now').textContent = 'Stopped: ' + e.message; window.SOAK = { stopped: String(e) }; });
+</script>
+</html>

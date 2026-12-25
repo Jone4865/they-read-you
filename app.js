@@ -513,7 +513,9 @@ if (onlyBig) {
     if (t === 'ping') return radio('bigHere');
     if (t === 'hello') return radio('bigReady');
     if (t === 'board') { best = e.data.top; bestDay = e.data.day; if (e.data.me && big.shown) { ++run; ledBoard(best, e.data.me); task(best.some(r => r.id === e.data.me) ? 'This fan is on the board' : 'Fewest correct reads at picks 9 to 16', '', ''); } return; } /* never changes what a match is showing */
-    const f = big[t]; if (typeof f === 'function') { if (t !== 'home') away = false; f(e.data); }
+    const f = big[t]; if (typeof f !== 'function') return;
+    if (away && t !== 'home') { ++run; away = false; faces(); $('spots').hidden = true; } /* back in the middle of a match: the waiting preview must stop first */
+    f(e.data);
   };
   setInterval(() => { if (performance.now() - heardAt > 7000) leave(); }, 1000); /* the laptop went away without a word */
   window.addEventListener('pagehide', () => radio('bigBye'));

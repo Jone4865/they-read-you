@@ -24,7 +24,7 @@ node time.js         # how long a match takes
 node bench.js        # the first analyst against the one in analyst.js, under a minute
 python3 bundle.py    # puts everything into dist.html
 ```
-To play 100 fans in a row on the real page, run `python3 -m http.server 8000` here and open `http://localhost:8000/soak.html?fans=100&speed=40`. It puts today's board back when it is done.
+To play 100 fans in a row on the real page, run `python3 -m http.server 8000` here and open `http://localhost:8000/soak.html?fans=100&speed=40`. It puts today's board back when it is done. `http://localhost:8000/comeback.html` reloads the big screen again and again during a match and compares it with one that is never reloaded.
 
 No dependencies. Tested with Node 24.
 
@@ -37,6 +37,7 @@ No dependencies. Tested with Node 24.
 | `board.js` | Today's board: who goes on, the order, and keeping it on the laptop |
 | `app.js`, `scene.js` | The screens |
 | `soak.html` | 100 fans in a row, sped up |
+| `comeback.html` | The big screen reloaded in the middle of a match, next to one that never is |
 | `analyst.js` | The place for a second analyst. Empty today, so nothing about it shows in the game |
 | `bench.js`, `bench-players.js`, `referee.js` | Measures both analysts on the same virtual fans, after checking that the second one keeps the rules |
 | `booth.js` | One line for the booth |

@@ -17,7 +17,7 @@ test('board: a rematch or a match with too few counted picks stays off', () => {
   assert.deepEqual(B.add([], e('ANA', 0, 8, { number: 2 }), DAY), []); assert.deepEqual(B.add([], e('ANA', 9, 8), DAY), []);
 });
 test('board: three letters at most, any alphabet, nothing without a letter', () => {
-  assert.equal(B.letters(' m-i n a '), 'MIN'); assert.equal(B.letters('길동이요'), '길동이'); assert.equal(B.letters('<b>'), 'B'); assert.equal(B.letters('  !? '), ''); assert.equal(B.letters(null), '');
+  assert.equal(B.letters(' m-i n a '), 'MIN'); assert.equal(B.letters('가나다라'), '가나다'); assert.equal(B.letters('<b>'), 'B'); assert.equal(B.letters('  !? '), ''); assert.equal(B.letters(null), '');
   assert.equal(B.check(e(' .. ', 1)), 'noname'); assert.deepEqual(B.add([], e('', 1), DAY), []);
 });
 test('board: a peek is marked, and yesterday is gone from the list and from the laptop', () => {

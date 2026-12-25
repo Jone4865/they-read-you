@@ -486,6 +486,9 @@ test('a big screen that is reloaded at any moment gets exactly what it was showi
     assert.equal(b.fan.filter(m => m.type === 'reveal').length, 8); assert.equal(b.fan.some(m => m.type === 'nobig'), false);
   }
 });
+test('a big screen that comes back in the middle of a match stops its waiting preview first (comeback.html looks at the real screens)', () => {
+  const a = require('fs').readFileSync(__dirname + '/app.js', 'utf8'), i = a.indexOf("if (away && t !== 'home') { ++run; away = false;"); assert.ok(i > 0 && i < a.indexOf('f(e.data);', i));
+});
 test('reloading the big screen never sends the fan a call before the pick', () => {
   for (let seed = 0; seed < 20; seed++) {
     const b = booth(seed); b.begin(false); b.scout();

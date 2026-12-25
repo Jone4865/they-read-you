@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The big screen, reloaded in the middle of a match</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:20px;max-width:1300px}iframe{border:1px solid #999;width:400px;height:300px}.bad{color:#b00020;font-weight:700}</style>
+<h1>The big screen, reloaded in the middle of a match</h1>
+<p>One laptop and two big screens. One big screen is reloaded over and over while a match is on, the other never is. After every reload the two must show the same thing for long enough that the waiting preview would have drawn a call and a reveal of its own.</p>
+<p>Serve this folder (<code>python3 -m http.server 8000</code>) and open <code>http://localhost:8000/comeback.html</code>.</p>
+<p id="now" role="status"></p><ul id="wrong"></ul>
+<iframe id="lap" title="Laptop"></iframe> <iframe id="big" title="Big screen, reloaded"></iframe> <iframe id="twin" title="Big screen, never reloaded"></iframe>
+<script>
+'use strict';
+const ask = new URLSearchParams(location.search), SPEED = +ask.get('speed') || 8, PAGE = ask.get('page') || 'dist.html', FANS = +ask.get('fans') || 2;
+const $ = id => document.getElementById(id), lap = $('lap'), L = id => lap.contentDocument.getElementById(id);
+const loaded = f => new Promise(ok => f.addEventListener('load', ok, { once: true })), pause = ms => new Promise(ok => setTimeout(ok, ms));
+const fast = (w, k) => { const real = w.setTimeout.bind(w); w.setTimeout = (f, ms, ...a) => real(f, (ms || 0) / k, ...a); };
+const open = async (f, url) => { const done = loaded(f); f.src = 'about:blank'; await done; const up = loaded(f); f.src = url; await up; fast(f.contentWindow, f === lap ? 3 : SPEED); };
+const seen = f => ['led', 'task'].map(id => f.contentDocument.getElementById(id).innerText.replace(/\s+/g, ' ').trim()).join(' | ');
+const wrong = [], KEY = 'they-read-you-board', kept = localStorage.getItem(KEY), putBack = () => { if (kept === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, kept); };
+window.addEventListener('pagehide', putBack);
+const playing = () => L('behind').hidden && L('card').hidden;
+let reloads = 0, looks = 0, fans = 0, stop = false;
+/* the fan presses whatever there is to press */
+async function fan() {
+  let turn = 0;
+  while (!stop) {
+    await pause(15);
+    if (!L('behind').hidden) { const b = L('dockRow').querySelector('.go'); if (b && fans < FANS) b.click(); continue; }
+    if (!L('card').hidden) { fans++; if (fans >= FANS) { stop = true; break; } L('fresh').click(); continue; }
+    if (!L('offer').hidden) { L('pass').click(); continue; }
+    if (!L('still').hidden) { L('still').click(); continue; }
+    const p = [...L('picks').children]; if (!L('picks').hidden && p[0] && !p[0].disabled) { await pause(120); if (!p[0].disabled) p[turn++ % 3].click(); }
+  }
+}
+async function day() {
+  localStorage.removeItem(KEY); await open(lap, PAGE); await open($('twin'), PAGE + '#big'); await open($('big'), PAGE + '#big');
+  while (!/connected/.test(L('secondNote').textContent)) await pause(20);
+  const game = fan(), began = performance.now();
+  while (!stop) {
+    if (!playing()) { await pause(20); continue; }
+    await open($('big'), PAGE + '#big'); reloads++; await pause(150);
+    const until = performance.now() + 2000 + 5000 / SPEED; let off = 0; /* the preview's first two seconds are set before the page can be sped up */
+    while (performance.now() < until && !stop && playing()) {
+      await pause(20); if (stop || !playing()) break; const a = seen($('big')), b = seen($('twin')); looks++;
+      off = a === b ? 0 : off + 1; if (off === 8) { wrong.push('Reload ' + reloads + ': "' + a + '" instead of "' + b + '"'); break; } /* 8 looks in a row: not just one message on its way */
+    }
+    $('now').textContent = reloads + ' reloads, ' + looks + ' looks';
+  }
+  await game; putBack();
+  $('wrong').replaceChildren(...wrong.map(w => { const li = document.createElement('li'); li.className = 'bad'; li.textContent = w; return li; }));
+  $('now').textContent = `${reloads} reloads in the middle of ${FANS} matches, ${looks} looks, ${Math.round((performance.now() - began) / 1000)} seconds. Wrong pictures: ${wrong.length}.`;
+  window.COMEBACK = { reloads, looks, fans, wrong };
+}
+day().catch(e => { $('now').textContent = 'Stopped: ' + e.message; window.COMEBACK = { stopped: String(e) }; });
+</script>
+</html>

@@ -44,4 +44,4 @@ No dependencies. Tested with Node 24.
 - Both screens are windows on one computer. Nothing is sent over a network.
 - Work done in JetBrains tools is logged in `JETBRAINS-LOG.md`. It is empty today.
 
-Code: MIT. The pictures are AI-generated.
+Code: MIT. The pictures were made with Meta Muse (image generation and editing).

@@ -73,7 +73,7 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--led);outline-
 /* the crowd's part, in the big screen window */
 .task{display:none}
 .onlybig .task{position:absolute;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:4px 24px;align-items:center;padding:clamp(12px,2.2vh,30px) clamp(16px,2.4vw,48px);min-height:clamp(76px,13vh,190px)}
-#taskText,#cap,#note,#ask,.ninth strong{text-wrap:balance}.task p{font:800 clamp(17px,2vw,40px)/1.1 var(--cond)}#taskText{font-size:clamp(28px,4vw,92px);text-align:center;color:var(--led)}#taskScore{text-align:right}
+#taskText,#cap,#note,#ask,.ninth strong{text-wrap:balance}#taskText,#cap{white-space:pre-line}.task p{font:800 clamp(17px,2vw,40px)/1.1 var(--cond)}#taskText{font-size:clamp(28px,4vw,92px);text-align:center;color:var(--led)}#taskScore{text-align:right}
 .dock{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 24px;background:var(--ink);display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center}
 #dockText:empty{display:none}/* said from the first moment on: the fan in this one is not a person */
 .dock button:disabled{opacity:.45}

@@ -83,7 +83,7 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--led);outline-
 /* the crowd's part, in the big screen window */
 .task{display:none}
 .onlybig .task{position:absolute;left:0;right:0;bottom:0;background:var(--ink);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:4px 24px;align-items:center;padding:clamp(12px,2.2vh,30px) clamp(16px,2.4vw,48px);min-height:clamp(76px,13vh,190px)}
-#taskText,#cap,#note,#ask,.ninth strong{text-wrap:balance}.task p{font:800 clamp(17px,2vw,40px)/1.1 var(--cond)}#taskText{font-size:clamp(28px,4vw,92px);text-align:center;color:var(--led)}#taskScore{text-align:right}
+#taskText,#cap,#note,#ask,.ninth strong{text-wrap:balance}#taskText,#cap{white-space:pre-line}.task p{font:800 clamp(17px,2vw,40px)/1.1 var(--cond)}#taskText{font-size:clamp(28px,4vw,92px);text-align:center;color:var(--led)}#taskScore{text-align:right}
 .dock{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 24px;background:var(--ink);display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center}
 #dockText:empty{display:none}/* said from the first moment on: the fan in this one is not a person */
 .dock button:disabled{opacity:.45}
@@ -1240,7 +1240,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const SHOWN = { nine: 1900, call: 2300, hush: 1400, back: 600, slam: 1000, faces: 1300, next: 2100, turn: 2300, booth: 4500, board: 6000 }; /* 15.2 seconds, and the booth's own line on the big screen */
 async function reel(id, say) {
   const [hit, miss] = example;
-  const board = async () => { $('spots').hidden = true; ledBoard(best); say('Least read at picks 9 to 16. Random picks: about 1 in 3.'); await wait(SHOWN.board, id); };
+  const board = async () => { $('spots').hidden = true; ledBoard(best); say('Fewest correct reads at picks 9 to 16.\nRandom picks: about 1 in 3.'); await wait(SHOWN.board, id); };
   while (calm.matches) { led(hit.call, '', undefined, hit.why); labels('You, back turned', 'Everyone else'); say("The crowd can see the fan's next move. The fan can't."); await wait(2 * SHOWN.board, id); if (onlyBig && fresh()) await board(); }
   for (;;) {
     nine(); say('Eight picks to learn you. They call the ninth.');
@@ -1654,7 +1654,7 @@ if (onlyBig) {
     const t = e.data.type; heardAt = performance.now();
     if (t === 'ping') return radio('bigHere');
     if (t === 'hello') return radio('bigReady');
-    if (t === 'board') { best = e.data.top; bestDay = e.data.day; if (e.data.me && big.shown) { ++run; ledBoard(best, e.data.me); task(best.some(r => r.id === e.data.me) ? 'This fan is on the board' : 'Least read at picks 9 to 16', '', ''); } return; } /* never changes what a match is showing */
+    if (t === 'board') { best = e.data.top; bestDay = e.data.day; if (e.data.me && big.shown) { ++run; ledBoard(best, e.data.me); task(best.some(r => r.id === e.data.me) ? 'This fan is on the board' : 'Fewest correct reads at picks 9 to 16', '', ''); } return; } /* never changes what a match is showing */
     const f = big[t]; if (typeof f === 'function') { if (t !== 'home') away = false; f(e.data); }
   };
   setInterval(() => { if (performance.now() - heardAt > 7000) leave(); }, 1000); /* the laptop went away without a word */

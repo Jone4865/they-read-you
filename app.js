@@ -133,7 +133,7 @@ function preview() {
   const id = ++run;
   seated = !bigOn && !bigWas;
   front();
-  if (seated) { tell("This fan is virtual. The calls are the analyst's own, from a run we chose."); return crowdFirst(id); }
+  if (seated) { tell("Cloud9 scouts its opponents. Here, a virtual fan. The calls are the analyst's own, from a run we chose."); return crowdFirst(id); }
   frontDock(); reel(id, say);
 }
 /* Two picks of a virtual fan, seen from the crowd. The visitor knows the call, then lets the fan pick. After that it is their turn */

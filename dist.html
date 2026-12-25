@@ -1046,7 +1046,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 </script>
 <script>
 /* The two drawings: the hall seen from the crowd, and the crowd seen from the stage.
-   Pictures in window.ART replace them when present. The virtual crowd never hints at the call. */
+   The pictures in window.ART replace them. The virtual crowd never hints at the call. */
 (function (root) {
 'use strict';
 const SKIN = ['#f2c9a5', '#c98d62', '#8a5a3c', '#e8b48c', '#5f3d2a', '#f6d7bd'];
@@ -1094,6 +1094,9 @@ function hall() {
 <rect x="262" y="26" width="676" height="326" rx="8" fill="#0b0e15"/><path d="M330 352V470M870 352V470" stroke="#0b0e15" stroke-width="14"/>
 <g transform="translate(600 392) scale(.62)"><path d="M-66 210C-70 96-46 66 0 64S70 96 66 210Z" fill="#e9eef2"/><path d="M-36-10C-38-46 38-46 36-10C36 24 22 44 0 44S-36 24-36-10Z" fill="#e8b48c"/><path d="M-40 0C-46-44-20-58 0-58S46-44 40 0C36-18 24-28 0-28S-36-18-40 0Z" fill="#2b1d18"/><path d="M-20 8q8 6 14 0M6 8q8 6 14 0" stroke="#1a1a1f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-62 120C-60 150-30 158-14 146M62 120C60 150 30 158 14 146" stroke="#d5dde3" stroke-width="24" stroke-linecap="round" fill="none"/><rect x="-22" y="112" width="44" height="66" rx="7" fill="#10141c"/><circle cx="-20" cy="152" r="12" fill="#e8b48c"/><circle cx="20" cy="152" r="12" fill="#e8b48c"/></g>${heads}</svg>`;
 }
+/* bundle.py puts the pictures inside dist.html. Opened as index.html, the page takes the same files from art/ */
+if (!root.ART) { root.ART = { shake: 'behind-laugh.jpg', arms: 'behind-arms.jpg', fists: 'arms-front.webp', peekCut: 'peek-cut.webp', holdCut: 'hold-cut.webp' };
+  for (const k of ['behind', 'wait', 'laugh', 'cheer']) ART[k] = k + '.jpg'; for (const k of ['fan', 'told', 'peek', 'hold']) ART[k] = k + '.webp'; for (const k in ART) ART[k] = 'art/' + ART[k]; }
 root.Scene = {
   mount(front, back, cut) {
     const A = root.ART || {};
@@ -1280,7 +1283,7 @@ function preview() {
   const id = ++run;
   seated = !bigOn && !bigWas;
   front();
-  if (seated) { tell("This fan is virtual. The calls are the analyst's own, from a run we chose."); return crowdFirst(id); }
+  if (seated) { tell("Cloud9 scouts its opponents. Here, a virtual fan. The calls are the analyst's own, from a run we chose."); return crowdFirst(id); }
   frontDock(); reel(id, say);
 }
 /* Two picks of a virtual fan, seen from the crowd. The visitor knows the call, then lets the fan pick. After that it is their turn */

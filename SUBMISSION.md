@@ -68,7 +68,7 @@ Plain HTML, CSS and JavaScript, no dependencies. The big screen is a second wind
 _Empty until it is true. Copy from JETBRAINS-LOG.md: what the agent wrote, what a person changed, and one thing that went wrong. The planned part is a second analyst, in `analyst.js`. From the second match on, a fan can choose to be read by it. Our bench measures both analysts on the same virtual fans, and we report the numbers win or lose. The rest of the game, the bench included, was not written in a JetBrains tool, and we say so._
 
 ## AI use
-The current code and this text were written with Claude (Anthropic, via Claude Code). The pictures are AI-generated. The game itself calls no AI model.
+The current code and this text were written with Claude (Anthropic, via Claude Code). The pictures were made with Meta Muse (image generation and editing). The game itself calls no AI model.
 
 ## What is next
 Real people. Ten fans, one match each: how often they are read, whether they peek, and whether the crowd laughs.

@@ -23,14 +23,14 @@ The last three columns are simpler methods on the same picks. "Most-used lane" a
 - **Eight calls is a small sample.** Chance alone reads a fan 4 or more times in 26% of matches.
 
 ## A day of fans in a row
-`soak.html` opens the real page twice, as the laptop and as the big screen, and plays 100 fans one after another without a reload. Only the waiting is shortened, 100 times. Each fan picks at random, some peek, and every one of them puts three letters on today's board. Run on December 25 in Chrome on a four-core Mac mini with 8 GB. It took 71 seconds.
+`soak.html` opens the real page twice, as the laptop and as the big screen, and plays 100 fans one after another without a reload. Only the waiting is shortened, 100 times. Each fan picks at random, some peek, and every one of them puts three letters on today's board. Run on December 25 in Chrome on a four-core Mac mini with 8 GB. It took 73 seconds.
 
 | | Fans 1 to 20 | Fans 81 to 100 |
 |---|---|---|
 | From a press until the laptop page has changed, middle value | 0.4 ms | 0.3 ms |
-| The same, slowest | 3.2 ms | 1.8 ms |
+| The same, slowest | 3.2 ms | 1.5 ms |
 | From a press until the big screen has changed, middle value | 0.8 ms | 0.7 ms |
-| The same, slowest | 21.5 ms | 4.3 ms |
+| The same, slowest | 46.6 ms | 18.3 ms |
 | Elements on both screens together, most | 603 | 603 |
 | Memory in use, middle value | 9.2 MB | 9.3 MB |
 

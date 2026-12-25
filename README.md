@@ -6,7 +6,7 @@ A booth game for two screens. Cloud9 scouts its opponents. Now it's your turn. T
 
 Open `dist.html`. It needs no internet. You sit in the crowd first and watch two picks of a virtual fan. Then it is your turn. "Skip, my turn" goes straight there.
 
-At a booth, press "Step up", then "Open the big screen", and drag the new window to the screen behind the fan. The fan picks on the laptop. While nobody is playing, both screens repeat a short preview. The two picks from the crowd are only for a visitor without a big screen.
+At a booth, press "Skip, my turn", then "Open the big screen", and drag the new window to the screen behind the fan. The fan picks on the laptop. While nobody is playing, both screens repeat a short preview. The two picks from the crowd are only for a visitor without a big screen.
 
 To put the booth's name and today's programme on the waiting big screen, change the one line in `booth.js` and keep that file next to `dist.html`. Without it the screen shows our own words.
 

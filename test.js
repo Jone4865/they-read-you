@@ -514,6 +514,15 @@ test('a big screen that stays closed stops the match between two rounds, and it 
   const e = booth(6); e.send({ type: 'bigOff' }); e.match(); assert.equal(e.fan.some(m => m.type === 'nobig'), false);
 });
 
+test('what the text says about the peek, the shouted call, the word hunch and the ten fans is what the code does', () => {
+  const file = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), front = file('SUBMISSION.md'), text = file('MEASUREMENTS.md'), app = file('app.js');
+  assert.ok(front.includes(`drawn by lot from ${R.PEEK[0] + 8} to ${R.PEEK[1] + 8}`));
+  let same = 0, all = 0; for (let seed = 1; seed <= 600; seed++) { const m = scouted({ seed, offer: 7 }, [2, 2, 0, 2, 1, 2, 2, 0]), was = m.crowd().call; m.scrap(); all++; if (m.crowd().call === was) same++; }
+  assert.ok(same > all * .3 && same < all * .8 && front.includes('It can be the shouted lane again'));
+  assert.doesNotMatch(app + file('rules.js'), /'[^'\n]*(only guessing|was a guess|only guessed)[^'\n]*'/); assert.ok(front.includes('It says "Hunch" when no count pushed the call hard'));
+  const tail = (p, k) => { let s = 0; for (let i = k; i <= 80; i++) { let c = 1; for (let j = 0; j < i; j++) c = c * (80 - j) / (j + 1); s += c * p ** i * (1 - p) ** (80 - i); } return s; };
+  assert.ok(tail(1 / 3, 35) < .05 && tail(1 / 3, 34) > .05); assert.ok(text.includes(`happens by chance in ${Math.round(tail(1 / 3, 35) * 100)}% of such tests`) && text.includes(`only ${Math.round(tail(.4, 35) * 100)}% of the time`) && front.includes('at 35 or more'));
+});
 test('the numbers in MEASUREMENTS.md and SUBMISSION.md are the ones in results.json', () => {
   const file = n => require('fs').readFileSync(require('path').join(__dirname, n), 'utf8');
   const saved = require('./results.json'), text = file('MEASUREMENTS.md'), front = file('SUBMISSION.md'), pc = v => (v * 100).toFixed(1) + '%';
@@ -550,13 +559,13 @@ test('one beat before the ninth, once, under a second and a half, and it gives n
 test('the report closes on pick nine, whatever happened there', () => {
   const line = (what, look, again) => { const m = scouted({ seed: 5, offer: look ? 1 : 4 }); if (look) m.look(); const c = m.crowd().call; const e = what === 'heard' ? m.scrap() : what === 'freeze' ? m.freeze() : m.pick(what === 'read' ? c : (c + 1) % 3); return [R.ninth(e, again), R.LANES[c], R.LANES[(c + 1) % 3], e]; };
   let [t, c, o] = line('read'); assert.equal(t.big, `At pick nine they called ${c}. You went ${c}.`);
-  [t, c, o] = line('fooled'); assert.equal(t.big, `At pick nine they called ${c}. You went ${o}.`); assert.match(t.small, /Then you didn't\.$|guessed wrong\.$/);
+  [t, c, o] = line('fooled'); assert.equal(t.big, `At pick nine they called ${c}. You went ${o}.`); assert.match(t.small, /Then you didn't\.$|only a hunch, and it was wrong\.$/);
   [t, c, o] = line('heard'); assert.equal(t.big, `At pick nine they called ${c}. Somebody told you.`);
   [t, c, o] = line('freeze'); assert.equal(t.big, `At pick nine they called ${c}. You froze.`);
   [t, c, o] = line('fooled', true); assert.equal(t.big, `At pick nine you looked. It said ${c}. You went ${o}.`); assert.match(t.small, /left out/);
   [t, c, o] = line('freeze', true); assert.equal(t.big, `At pick nine you looked. It said ${c}. You froze.`);
   [t, c, o] = line('read', false, true); assert.equal(t.big, `Back at pick nine they called ${c}. You went ${c}.`);
-  const r = R.rng(8); for (let n = 0; n < 1500; n++) { const e = roll(r, n + 1).log[0], x = R.ninth(e); assert.equal(e.no, 9); assert.doesNotMatch(x.big + x.small, /undefined|null|~|Hunch/); assert.equal(/guessing/.test(x.small), e.kind !== 'pattern'); }
+  const r = R.rng(8); for (let n = 0; n < 1500; n++) { const e = roll(r, n + 1).log[0], x = R.ninth(e); assert.equal(e.no, 9); assert.doesNotMatch(x.big + x.small, /undefined|null|~|Hunch/); assert.equal(/only a hunch/.test(x.small), e.kind !== 'pattern'); assert.equal(/only a hunch/.test(x.small), /^Hunch/.test(e.why)); }
   /* the peek cannot land on the ninth today. The line is there in case that changes */
   assert.ok(R.PEEK[0] > 1);
 });

@@ -6,7 +6,7 @@ const LANES = ['TOP', 'MID', 'BOT'], LANE = 'lane';
 const ring = (from, step, n) => Array.from({ length: n }, (_, i) => LANES[(from + i * step + 9) % 3]).join(', '); /* the names in turning order */
 const SCOUT = 8;   /* picks the analyst only watches */
 const ROUNDS = 8;  /* rounds it calls */
-const PEEK = [3, 7]; /* the one peek is offered in one of these called rounds, a different one each match */
+const PEEK = [3, 7]; /* the one peek is offered in one of these called rounds, drawn by lot each match */
 
 /* ---------- SHA-256 (ASCII input), used to seal a call before the pick ---------- */
 function sha256(msg) {
@@ -55,7 +55,7 @@ function rng(seed) { /* mulberry32 */
 }
 
 /* ---------- experts: each returns a probability over the three places ----------
-   why() gives [sentence, k, n]. k of n are counts from this player's own rounds. A hunch has none.
+   why() gives [sentence, k, n]. k of n are counts from this player's own rounds. A hunch may have some: a count that hardly pushed the call.
    "~" marks where "this fan" or "you" goes, so the crowd and the fan read the same reason. */
 const UNIFORM = [1/3, 1/3, 1/3];
 const norm = v => { const s = v[0] + v[1] + v[2]; return v.map(x => x / s); };
@@ -399,11 +399,11 @@ function ninth(r, again) {
   if (r.heard) return { big: said + 'Somebody told you.', small: 'We will never know where you were going.' };
   if (r.peeked) return { big: at + 'you looked. It said ' + LANES[r.call] + '. ' + (r.froze ? 'You froze.' : 'You went ' + LANES[r.pick] + '.'), small: 'We all saw you look, so it is left out of the score.' };
   if (r.froze) return { big: said + 'You froze.', small: 'You never picked, so it counts as read.' };
-  return { big: said + 'You went ' + LANES[r.pick] + '.', small: r.read ? (own ? say(r.why, true) + ' We saw it coming.' : 'They were only guessing. It landed anyway.')
-    : own ? say(r.why, true) + ' Then you didn\'t.' : 'They were only guessing, and they guessed wrong.' };
+  return { big: said + 'You went ' + LANES[r.pick] + '.', small: r.read ? (own ? say(r.why, true) + ' We saw it coming.' : 'It was only a hunch. It landed anyway.')
+    : own ? say(r.why, true) + ' Then you didn\'t.' : 'It was only a hunch, and it was wrong.' };
 }
 
-/* where the reads came from: calls counted from the player's own picks, or guesses. Freezes are left out. */
+/* where the reads came from: calls a count of the player's own picks pushed hard, or hunches. Freezes are left out. */
 function basis(log) {
   const real = log.filter(r => r.counted && !r.froze), side = p => { const g = real.filter(r => (r.kind === 'pattern') === p); return { n: g.length, hit: g.filter(r => r.read).length }; };
   /* the strongest reason that came true */

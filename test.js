@@ -619,3 +619,11 @@ test('the waiting big screen always has words, and booth staff change one line i
   assert.match(file('dist.html'), /<script src="booth\.js"><\/script>/); /* still a file of its own after bundling */
 });
 test('nothing in here is skipped', () => { for (const f of ['test.js', 'analyst.test.js']) assert.doesNotMatch(file(f).replace(/^.*nothing in here is skipped.*$/m, ''), /\bskip: |test\.(skip|todo)/); });
+
+test('index.html shows the same pictures as dist.html: every path in scene.js is a real file', () => {
+  const vm = require('vm'), fs = require('fs'), path = require('path'), w = {}; w.window = w;
+  const box = vm.createContext(new Proxy(w, { has: () => true, get: (t, k) => k in t ? t[k] : k === 'ART' ? t.ART : globalThis[k] }));
+  vm.runInContext(file('scene.js'), box);
+  assert.equal(Object.keys(w.ART).length, 13);
+  for (const k in w.ART) assert.ok(fs.existsSync(path.join(__dirname, w.ART[k])), k + ' ' + w.ART[k]);
+});

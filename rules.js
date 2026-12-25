@@ -155,7 +155,7 @@ function predict(history, random, redraw, told) {
   let why = 'Blind guess. No picks seen yet.', kind = 'blind', k = 0, n = 0, from = null;
   if (history.length) {
     /* counters that pushed this call, strongest first. A count from this player's own rounds is shown
-       ahead of a hunch if it pushed at least OWN times as hard as the strongest one.
+       ahead of our guesses and of a single sighting, however hard those pushed. The word, pattern or hunch, is chosen below.
        The same counter is not read out twice in a row while another one pushed this call too: first one that counted something,
        then any other. Every reason on the screen comes from a counter that pushed for this very call. */
     const by = ps.map((p, j) => ({ j, v: w[j] * (p[call] - 1/3) })).filter(x => x.v > 1e-12).sort((a, b) => b.v - a.v).map(x => ({ v: x.v, id: EXPERTS[x.j].id, r: EXPERTS[x.j].why(history, call) }));

@@ -519,7 +519,7 @@ test('what the text says about the peek, the shouted call, the word hunch and th
   assert.ok(front.includes(`drawn by lot from ${R.PEEK[0] + 8} to ${R.PEEK[1] + 8}`));
   let same = 0, all = 0; for (let seed = 1; seed <= 600; seed++) { const m = scouted({ seed, offer: 7 }, [2, 2, 0, 2, 1, 2, 2, 0]), was = m.crowd().call; m.scrap(); all++; if (m.crowd().call === was) same++; }
   assert.ok(same > all * .3 && same < all * .8 && front.includes('It can be the shouted lane again'));
-  assert.doesNotMatch(app + file('rules.js'), /'[^'\n]*(only guessing|was a guess|only guessed)[^'\n]*'/); assert.ok(front.includes('It says "Hunch" when no count pushed the call hard'));
+  assert.doesNotMatch(app + file('rules.js'), /'[^'\n]*(only guessing|was a guess|only guessed)[^'\n]*'/); assert.ok(front.includes('It says "Hunch" when no count pushed at least half as hard as the strongest counter, or when the one it reads out pushed less than a quarter as hard'));
   const tail = (p, k) => { let s = 0; for (let i = k; i <= 80; i++) { let c = 1; for (let j = 0; j < i; j++) c = c * (80 - j) / (j + 1); s += c * p ** i * (1 - p) ** (80 - i); } return s; };
   assert.ok(tail(1 / 3, 35) < .05 && tail(1 / 3, 34) > .05); assert.ok(text.includes(`happens by chance in ${Math.round(tail(1 / 3, 35) * 100)}% of such tests`) && text.includes(`only ${Math.round(tail(.4, 35) * 100)}% of the time`) && front.includes('at 35 or more'));
 });
@@ -602,6 +602,9 @@ test('every reason comes from a counter that pushed for that call, and one is re
     for (let i = 0; i < 8; i++) {
       const c = R.predict(h, r, false, told), by = pushes(h, c.call), me = by.find(x => x.id === c.from); assert.ok(me, c.why); all++;
       if (c.kind === 'pattern') assert.ok(me.counted && me.v >= .25 * Math.max(...by.map(x => x.v)) - 1e-9, c.why); else assert.match(c.why, /^Hunch: /);
+      const top = Math.max(...by.map(x => x.v)), ahead = by.filter(x => x.v > me.v + 1e-12); /* the two reasons the text gives, and nothing else */
+      assert.ok(ahead.every(x => x.id === told || (me.counted && !x.counted)), 'not the strongest: ' + c.why);
+      assert.equal(c.kind === 'hunch', !by.some(x => x.counted && x.v >= .5 * top) || me.v < .25 * top, 'the word hunch');
       if (c.from === told) { again++; assert.ok(!by.some(x => x.id !== told && x.counted), c.why); }
       told = c.from; const pick = bot.pick(h, r); h.push({ pick, read: pick === c.call });
     }
@@ -635,4 +638,13 @@ test('index.html shows the same pictures as dist.html: every path in scene.js is
   vm.runInContext(file('scene.js'), box);
   assert.equal(Object.keys(w.ART).length, 13);
   for (const k in w.ART) assert.ok(fs.existsSync(path.join(__dirname, w.ART[k])), k + ' ' + w.ART[k]);
+});
+
+test('alone, a reason stays up through the next call, and the three-second rule is said while there is no clock', () => {
+  const app = require('fs').readFileSync(require('path').join(__dirname, 'app.js'), 'utf8');
+  const room = Room.TIME, words = t => t.split(/\s+/).length; let longest = 0;
+  for (let seed = 1; seed <= 300; seed++) { const m = scouted({ seed }), r = R.rng(seed); while (!m.over) { const e = m.pick(Math.floor(r() * 3)); longest = Math.max(longest, words('Pick ' + e.no + ', why ' + R.LANES[e.call] + '? ' + R.say(e.why, true))); } }
+  assert.ok(longest / ((room.SHOW + room.LEAD) / 1000) < 6, longest + ' words'); /* the longest one. It was above 9 a second */
+  assert.match(app, /const keep = !bigOn && lastWhy; lastWhy = '';/); assert.match(app, /if \(m\.n > m\.of - 3\) \$\('note'\)\.textContent = AHEAD;/);
+  assert.ok(room.HALF + room.NINE > 3000 && /REMIND = T\.PICK \/ 1000 \+ ' seconds a pick from here'/.test(app));
 });

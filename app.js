@@ -40,6 +40,8 @@ const HERE = window.matchMedia('(pointer: coarse)').matches ? 'this screen' : 't
 /* a fact about the host, then whose turn it is. How we read the fan is our own method, and the report says so */
 const YOURS = 'Cloud9 scouts its opponents. This\u00a0is\u00a0yours.';
 const LIMIT = T.PICK / 1000 + ' seconds a pick from here. Freezing counts as read.';
+/* said while there is still no clock, so there is time to read it. After the eighth pick it is only a reminder */
+const AHEAD = 'From pick nine: ' + T.PICK / 1000 + ' seconds a pick. Freezing counts as read.', REMIND = T.PICK / 1000 + ' seconds a pick from here';
 /* what the fan on the stage is doing: '' (on the phone), 'peek' or 'hold'. Any new screen puts the phone back */
 const pose = p => { $('behind').dataset.fan = p; };
 /* went: where the fan went. A result shows it next to the call, in letters as big as the word above them */
@@ -206,7 +208,7 @@ const room = window.Room.createLocalRoom(channel);
 const send = msg => room.send(msg, 'host');
 /* the number people see: 1 to 8 watched, 9 to 16 called, a rematch goes on from 17 */
 const at = no => 'Pick ' + no + ' of ' + Math.max(2 * N, Math.ceil(no / N) * N);
-let round = 1, scoutN = 0, scoutLane = 0, hashes = {}, state = 'idle', checks = 0, final = null, nudge = 0, last = null;
+let round = 1, scoutN = 0, scoutLane = 0, hashes = {}, state = 'idle', checks = 0, final = null, nudge = 0, last = null, lastWhy = '';
 const KEYS = S.map(s => s[0].toLowerCase()); /* first letters. p, n and h are taken by the peek and by "I heard that" */
 const picks = () => $('picks').querySelectorAll('button');
 const begin = (again, by) => { ++run; send({ type: 'restart', again, by }); };
@@ -232,7 +234,7 @@ const counts = on => { $('cntRead').style.visibility = $('cntFooled').style.visi
 
 const fan = {
   start(m) {
-    ++run; clearTimeout(nudge); checks = 0; hashes = {}; final = null; last = null; state = 'idle';
+    ++run; clearTimeout(nudge); checks = 0; hashes = {}; final = null; last = null; lastWhy = ''; state = 'idle';
     $('sRead').textContent = $('sFooled').textContent = '0'; counts(false);
     $('reveal').hidden = true; mood('fanArt', 'wait'); lit(false); bar(0);
     show('fan'); panel('picks', false, false);
@@ -245,12 +247,13 @@ const fan = {
     panel('picks', true, false); pips(m.of, m.n - 1); notes();
     $('part').textContent = at(m.n);
     $('ask').textContent = 'Where do you push?';
-    if (m.n > 1) $('note').textContent = bigOn ? 'They are only watching. No calls yet.' : 'They write down every pick. No calls yet.';
-    clearTimeout(nudge); nudge = setTimeout(() => { if (state === 'scout') $('note').textContent = 'Press ' + S[0] + ', ' + S[1] + ' or ' + S[2] + '. No timer yet.'; }, 5000);
+    if (m.n > m.of - 3) $('note').textContent = AHEAD;
+    else if (m.n > 1) $('note').textContent = bigOn ? 'They are only watching. No calls yet.' : 'They write down every pick. No calls yet.';
+    clearTimeout(nudge); nudge = setTimeout(() => { if (state === 'scout' && scoutN <= m.of - 3) $('note').textContent = 'Press ' + S[0] + ', ' + S[1] + ' or ' + S[2] + '. No timer yet.'; }, 5000);
   },
   saw(m) { const li = $('pips').children[m.n - 1]; li.className = 'seen'; if (!bigOn) li.textContent = S[scoutLane]; tone(260, .06, 'square', .05); },
   half(m) {
-    clearTimeout(nudge); state = 'half'; panel('picks', false, false); $('ask').textContent = LIMIT; /* stays up through the nine */
+    clearTimeout(nudge); state = 'half'; panel('picks', false, false); $('ask').textContent = REMIND; /* stays up through the nine */
     $('part').textContent = 'Eight watched';
     $('note').textContent = bigOn ? 'They have ' + m.of + ' picks on you now.' : 'What they have on you: ' + S.map((s, i) => s + ' ' + m.tally[i]).join(', ') + '.';
   },
@@ -261,8 +264,10 @@ const fan = {
     $('reveal').hidden = true; mood('fanArt', 'wait'); counts(true); bar(0);
     panel('picks', false, true); pips(N, m.round - 1);
     $('part').textContent = at(m.no);
-    $('note').textContent = 'The call is up. They can all see it.';
-    $('ask').textContent = "Don't turn around";
+    /* alone, nobody reads the last reason out loud, so it stays up while the next call is hidden: 1.9 seconds is too short for it */
+    const keep = !bigOn && lastWhy; lastWhy = '';
+    $('note').textContent = keep ? "The next call is up. Don't turn around." : 'The call is up. They can all see it.';
+    $('ask').textContent = keep || "Don't turn around";
     lit(true); tone(150, .22, 'sine', .16);
   },
   offer(m) {
@@ -296,7 +301,7 @@ const fan = {
   reveal(m) {
     const cls = m.peeked ? 'n' : m.read ? 't' : 'y';
     fan.shown(m, cls, m.froze ? 'YOU FROZE' : m.peeked ? (flipped(m) === 'flip' ? 'YOU FLIPPED IT' : 'YOU WENT ANYWAY') : m.read ? 'THEY READ YOU' : 'YOU FOOLED THEM',
-      m.peeked ? 'You peeked, so this one is left out' : m.froze ? 'Freezing counts as read' : 'Why ' + S[m.call] + '? ' + R.say(m.why, true));
+      m.peeked ? 'You peeked, so this one is left out' : m.froze ? 'Freezing counts as read' : lastWhy = 'Pick ' + m.no + ', why ' + S[m.call] + '? ' + R.say(m.why, true));
     mood('fanArt', m.read || m.froze ? 'laugh' : 'cheer');
     noise(m.read || m.froze);
   },
@@ -347,7 +352,7 @@ async function keeper(p, id) {
   led(null, '', 'You never peeked'); pose('hold'); tell('Pick ' + p.no + '. You kept your back turned.');
   await wait(2600, id);
   led(p.call, '', 'It would have said', p.why); pose('hold'); tell(p.heard ? 'Then somebody told you anyway.' : p.froze ? 'Then you froze.' : 'You went ' + S[p.pick] + '.');
-  await wait(1300, id);
+  await wait(2600, id);
   led(p.call, p.heard ? 'told' : p.froze ? 'froze' : p.read ? 't' : 'y', undefined, '', p.pick);
   if (!p.heard && !p.froze) tell(p.read ? 'One look would have saved you.' : 'You did not need it.');
   await wait(2200, id);

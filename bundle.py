@@ -1,9 +1,12 @@
-import base64, json, pathlib, re, sys
+import base64, hashlib, json, pathlib, re, sys
 d = pathlib.Path(__file__).parent
 res = json.loads((d / 'results.json').read_text())
-bench = json.loads((d / 'bench-log.json').read_text())
+# every batch of bench.js, the first one always. A test run is kept with the fingerprint of the version it measured (the same as code() in bench.js)
+logs = [json.loads((d / f).read_text()) for f in ('bench-log.json', 'bench-log-2.json') if (d / f).exists()]
+now = hashlib.sha256(re.sub(r'''(madeWith|date|person): *('[^'\n]*'|"[^"\n]*")''', r"\1: ''", (d / 'analyst.js').read_text()).encode()).hexdigest()[:16]
+batches = [[{k: f[k] for k in ('run', 'calls', 'house', 'second', 'analyst')} for f in log['finals'] if 'second' in f] for log in logs]
 log = json.loads((d / 'jetbrains.json').read_text())  # work that was really done in JetBrains tools. While it is empty, nothing shows on the screen
-(d / 'results.js').write_text('window.RESULTS = ' + json.dumps(res) + ';\nwindow.JETBRAINS = ' + json.dumps(log) + ';\nwindow.BENCH = ' + json.dumps({'finals': [{k: f[k] for k in ('run', 'calls', 'house', 'second')} for f in bench['finals'] if 'second' in f]}) + ';\n')
+(d / 'results.js').write_text('window.RESULTS = ' + json.dumps(res) + ';\nwindow.JETBRAINS = ' + json.dumps(log) + ';\nwindow.BENCH = ' + json.dumps({'now': now, 'batches': batches}) + ';\n')
 html = (d / 'index.html').read_text()
 html = html.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + (d / 'style.css').read_text() + '</style>')
 for name in re.findall(r'<script src="([^"]+)"></script>', html):  # in the order index.html lists them

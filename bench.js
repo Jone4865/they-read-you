@@ -3,12 +3,24 @@
      node bench.js "what changed"   one round of practice, on the fans in bots.js. Says NEXT or STOP at the end
      node bench.js --use 3          puts the version from round 3 back into analyst.js
      node bench.js --test           the test, on fans kept aside in bench-players.js. Only after a person has decided
+     node bench.js --second ...      the same three commands for the second batch: its own log (bench-log-2.json), its own folder
+                                    (bench-rounds-2) and new dice for the test. The first batch stays as it was.
+                                    Practice in it stops when two versions that behave differently have been measured, or after eight rounds.
+                                    `person` has to be empty while practising, so that the decision after it is a new one.
    Every round and every test run is numbered and kept in bench-log.json, the bad ones too. The versions are in bench-rounds.
    Each fan plays a first match against the first analyst. The rematch is then played twice from that same moment with the same dice,
    once per analyst, because the game offers the second analyst from the second match on. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const R = require('./rules.js'), { BOTS, BAITER } = require('./bots.js'), Referee = require('./referee.js');
-const DIR = __dirname, LOG = path.join(DIR, 'bench-log.json'), ROUNDS = path.join(DIR, 'bench-rounds'), DIARY = path.join(DIR, 'JETBRAINS-LOG.md'), PLAYERS = 1000;
+const DIR = __dirname, DIARY = path.join(DIR, 'JETBRAINS-LOG.md'), PLAYERS = 1000;
+/* the two batches of rounds. seed is for the dice of the test. marks are where the table goes in JETBRAINS-LOG.md */
+const SETS = {
+  first: { log: path.join(DIR, 'bench-log.json'), rounds: path.join(DIR, 'bench-rounds'), seed: 20270112, marks: ['<!-- rounds -->', '<!-- end of rounds -->'] },
+  second: { second: true, log: path.join(DIR, 'bench-log-2.json'), rounds: path.join(DIR, 'bench-rounds-2'), seed: 20270419, marks: ['<!-- rounds, second batch -->', '<!-- end of rounds, second batch -->'] }
+};
+const LOG = SETS.first.log;
+/* two versions are different only if the same picks get another call or another sentence this often */
+const APART = .1;
 const MOST = 8, FLAT = 3; /* practice stops after eight rounds, or after three in a row that did not beat the best one */
 const mix = (seed, p, n) => (Math.imul(seed ^ (p * 7919 + n), 2654435761) ^ (p << 7)) >>> 0;
 
@@ -41,9 +53,29 @@ const chain = list => list.every((f, i) => f.run === i + 1 && f.before === (i ? 
 const intact = log => chain(log.rounds) && chain(log.finals) && (!log.rounds.length && !log.finals.length && !log.seal || log.seal === seal(log));
 function record(list, entry) { list.push(Object.assign({ run: list.length + 1 }, entry, { before: list.length ? print(JSON.stringify(list[list.length - 1])) : '' })); return list; }
 const scored = log => log.rounds.filter(r => !r.broken), best = log => scored(log).reduce((a, r) => (!a || r.second > a.second ? r : a), null);
+/* what a version does, not how it is written: the call and the sentence it gives on the same histories with the same dice */
+function cases() {
+  const list = Referee.pasts(20270102, 500);
+  for (let i = 0; i < 500; i++) { const bot = BOTS[i % BOTS.length], r = R.rng(9000 + i), h = [], n = 16 + i % 25; while (h.length < n) h.push({ pick: bot.pick(h, r), read: h.length < 8 ? null : r() < .4 }); list.push(h); }
+  return list;
+}
+function behaviour(source) {
+  const call = Referee.open(source).call;
+  return cases().map((h, i) => { try { const a = R.answer(call(Object.freeze(R.asked(h).map(Object.freeze)), R.rng(i)), h); return a.call + '|' + a.why; } catch (e) { return 'breaks down'; } });
+}
+const apart = (a, b) => a.filter((x, i) => x !== b[i]).length / a.length;
+const kept = (n, set = SETS.first) => path.join(set.rounds, String(n).padStart(2, '0') + '.js');
+/* the best version, and the best one that behaves differently from it (null if there is none) */
+function pair(log, set = SETS.first) {
+  const list = scored(log).slice().sort((a, b) => b.second - a.second), seen = new Map();
+  const of_ = r => { if (!seen.has(r.run)) seen.set(r.run, behaviour(fs.readFileSync(kept(r.run, set), 'utf8'))); return seen.get(r.run); };
+  const a = list[0] || null, b = list.slice(1).find(r => r.analyst !== a.analyst && apart(of_(a), of_(r)) >= APART) || null;
+  return { a, b, apart: b ? apart(of_(a), of_(b)) : 0 };
+}
 /* go on, or stop and let a person choose */
-function done(log) {
+function done(log, set = SETS.first) {
   const list = scored(log), top = best(log);
+  if (set.second) return log.rounds.length >= MOST ? 'the ' + MOST + ' rounds are used up' : list.length > 1 && pair(log, set).b ? 'two versions that behave differently have been measured' : '';
   if (log.rounds.length >= MOST) return 'the ' + MOST + ' rounds are used up';
   if (top && list.length - 1 - list.indexOf(top) >= FLAT) return FLAT + ' rounds in a row did not beat round ' + top.run;
   return '';
@@ -55,9 +87,11 @@ function diary(log) {
   if (!log.rounds.length && !log.finals.length) return 'No round yet.';
   return ['| Round | What changed | First analyst | Second analyst |', '|---|---|---|---|', ...log.rounds.map(r => row('Practice ' + r.run, r, r.note)), ...log.finals.map(r => row('**Test ' + r.run + '**', r, 'fans kept aside'))].join('\n');
 }
-function keep(log) {
-  write(log); if (!fs.existsSync(DIARY)) return;
-  const s = fs.readFileSync(DIARY, 'utf8'), a = '<!-- rounds -->', z = '<!-- end of rounds -->', i = s.indexOf(a), j = s.indexOf(z);
+function keep(log, set) {
+  write(log, set.log); if (!fs.existsSync(DIARY)) return;
+  let s = fs.readFileSync(DIARY, 'utf8'); const [a, z] = set.marks;
+  if (set.second && !s.includes(a)) s = s.replace(/\n*$/, '\n') + '\n## The second batch of rounds\n\nThe rounds and the test further up stay as they were. These are kept in `bench-log-2.json`, and their test has new dice. The bench writes this table itself.\n\n' + a + '\n' + z + '\n';
+  const i = s.indexOf(a), j = s.indexOf(z);
   if (i >= 0 && j > i) fs.writeFileSync(DIARY, s.slice(0, i + a.length) + '\n' + diary(log) + '\n' + s.slice(j));
 }
 
@@ -82,55 +116,58 @@ function show(call) {
     console.log('    ' + h.map(x => R.LANES[x.pick]).join(' ')); console.log('    ' + h.map((x, j) => (seen.includes(j) ? (x.pick === a.call ? ' ^ ' : ' o ') : '   ')).join(' '));
   }
 }
-const kept = n => path.join(ROUNDS, String(n).padStart(2, '0') + '.js');
 /* two versions side by side. Which one plays is a person's decision */
-function choice(log) {
-  const list = scored(log).slice().sort((a, b) => b.second - a.second), a = list[0], b = list.find(r => r.analyst !== a.analyst);
+function choice(log, set) {
+  const { a, b, apart: far } = pair(log, set);
+  if (!a) { console.log('No version was measured, so there is nothing to choose.'); return; }
   console.log('\nFOR THE PERSON. Which one should play against the fans? The number matters, and so does whether a crowd gets the reason.');
   console.log('^ was counted and went where the call says. o was counted and went somewhere else.');
-  [['A', a], ['B', b]].forEach(([name, r]) => { if (!r) return; console.log('\n' + name + '. Round ' + r.run + ': ' + of(r.second, r.calls).trim() + '. ' + r.note); show(Referee.open(fs.readFileSync(kept(r.run), 'utf8')).call); });
+  [['A', a], ['B', b]].forEach(([name, r]) => { if (!r) return; console.log('\n' + name + '. Round ' + r.run + ': ' + of(r.second, r.calls).trim() + '. ' + r.note); show(Referee.open(fs.readFileSync(kept(r.run, set), 'utf8')).call); });
+  console.log(b ? '\nOn 1,000 histories, A and B differ in the call or the sentence on ' + num(Math.round(far * 1000)) + '.' : '\nThere is only A: no other measured version behaves differently enough to be a second choice.');
 }
 
-function main(args) {
-  const file = path.join(DIR, 'analyst.js'), test = args.includes('--test'), started = Date.now(), log = read();
-  if (!intact(log)) { console.log('bench-log.json was changed by hand. Bring back the last version from Git first.'); return 1; }
+function main(argv) {
+  const set = argv.includes('--second') ? SETS.second : SETS.first, args = argv.filter(a => a !== '--second');
+  const file = path.join(DIR, 'analyst.js'), test = args.includes('--test'), started = Date.now(), log = read(set.log);
+  if (!intact(log)) { console.log(path.basename(set.log) + ' was changed by hand. Bring back the last version from Git first.'); return 1; }
   if (args[0] === '--use') {
     if (!log.rounds.some(r => r.run === +args[1] && !r.broken)) { console.log('There is no measured round ' + args[1] + '.'); return 1; }
-    fs.writeFileSync(file, fs.readFileSync(kept(+args[1]), 'utf8')); console.log('analyst.js is the version from round ' + args[1] + ' again.'); return 0;
+    fs.writeFileSync(file, fs.readFileSync(kept(+args[1], set), 'utf8')); console.log('analyst.js is the version from round ' + args[1] + ' again.'); return 0;
   }
   const source = fs.readFileSync(file, 'utf8'), broken = Referee.check(source), empty = broken.some(b => b[0] === 'empty'), note = args.find(a => !a.startsWith('--')) || 'no note';
   if (empty && test) { console.log('analyst.js is still empty, so there is nothing to test. No run was counted.'); return 1; }
-  if (!empty && !test && done(log)) { console.log('STOP. Practice is over: ' + done(log) + '.'); choice(log); return 1; }
+  if (!empty && !test && done(log, set)) { console.log('STOP. Practice is over: ' + done(log, set) + '.'); choice(log, set); return 1; }
   const refuse = list => { /* no number, and that is written down too */
     console.log('Not measured. analyst.js breaks the rules:'); list.forEach(([rule, what]) => console.log('  - ' + rule + ': ' + what));
-    record(test ? log.finals : log.rounds, { at: new Date().toISOString(), analyst: code(source), note, broken: list.map(b => b[0]) }); keep(log);
+    record(test ? log.finals : log.rounds, { at: new Date().toISOString(), analyst: code(source), note, broken: list.map(b => b[0]) }); keep(log, set);
     if (test) console.log('\nKept as run ' + log.finals.length + ' of the test.');
-    else if (done(log)) { console.log('\nSTOP. Practice is over: ' + done(log) + '.'); choice(log); } else console.log('\nNEXT: fix this and run it again.');
+    else if (done(log, set)) { console.log('\nSTOP. Practice is over: ' + done(log, set) + '.'); choice(log, set); } else console.log('\nNEXT: fix this and run it again.');
     return 1;
   };
-  if (test && !done(log)) { console.log('No run was counted. Practice is not over yet: node bench.js "what changed"'); return 1; }
-  if (test && !scored(log).some(r => r.analyst === code(source))) { console.log('No run was counted. This version of analyst.js was never measured in practice. Put one back with node bench.js --use N.'); return 1; }
+  if (test && !done(log, set)) { console.log('No run was counted. Practice is not over yet: node bench.js ' + (set.second ? '--second ' : '') + '"what changed"'); return 1; }
+  if (test && !scored(log).some(r => r.analyst === code(source))) { console.log('No run was counted. This version of analyst.js was never measured in practice. Put one back with node bench.js ' + (set.second ? '--second ' : '') + '--use N.'); return 1; }
   if (!empty && broken.length) return refuse(broken);
   const box = empty ? null : Referee.open(source), call = box && box.call;
+  if (set.second && !test && box && String(box.analyst.person || '').trim()) { console.log('No run was counted. In the second batch `person` in analyst.js has to be empty while practising. A person decides after STOP.'); return 1; }
   if (test && !(box.analyst.person.trim() && box.analyst.madeWith.trim())) { console.log('No run was counted. A person has to decide first: `person` and `madeWith` in analyst.js are empty.'); return 1; }
   console.log(empty ? 'analyst.js is still empty. Only the first analyst is measured.\n' : 'Rules: nothing broken.\n');
   const fans = test ? require('./bench-players.js') : [...BOTS, BAITER];
   console.log(test ? 'TEST, run ' + (log.finals.length + 1) + '. Fans kept aside.' : empty ? 'These are the practice fans.' : 'PRACTICE, round ' + (log.rounds.length + 1) + ' of ' + MOST + ' at most. These fans are for tuning, so this is not a result to report.');
   console.log('Picks read in the rematch. ' + num(PLAYERS) + ' virtual fans per row, ' + R.ROUNDS + ' calls each. Chance is 33.3%.\n');
-  let rows; try { rows = fans.map(b => duel(b, PLAYERS, test ? 20270112 : 20261224, call)); } catch (e) { return refuse([Referee.why(e)]); }
+  let rows; try { rows = fans.map(b => duel(b, PLAYERS, test ? set.seed : 20261224, call)); } catch (e) { return refuse([Referee.why(e)]); }
   const t = table(rows), at = new Date().toISOString();
   if (call) console.log('\n' + verdict(t));
   if (test) {
     const same = log.finals.find(f => f.analyst === code(source));
-    record(log.finals, Object.assign({ at, analyst: code(source), rounds: log.rounds.length }, t, { rows })); keep(log);
+    record(log.finals, Object.assign({ at, analyst: code(source), rounds: log.rounds.length }, t, { rows })); keep(log, set);
     console.log('Kept as run ' + log.finals.length + ' of the test.' + (same ? ' The code is the same as in run ' + same.run + '.' : '') + ' Every run is reported, not the best one.');
   } else if (call) {
-    record(log.rounds, Object.assign({ at, analyst: code(source), note }, t)); fs.mkdirSync(ROUNDS, { recursive: true }); fs.writeFileSync(kept(log.rounds.length), source); keep(log);
-    const end = done(log), top = best(log);
-    if (end) { console.log('\nSTOP. Practice is over: ' + end + '.'); choice(log); } else console.log('\nNEXT: best so far is round ' + top.run + ' with ' + num(top.second) + '. Change one thing and run it again.');
+    record(log.rounds, Object.assign({ at, analyst: code(source), note }, t)); fs.mkdirSync(set.rounds, { recursive: true }); fs.writeFileSync(kept(log.rounds.length, set), source); keep(log, set);
+    const end = done(log, set), top = best(log);
+    if (end) { console.log('\nSTOP. Practice is over: ' + end + '.'); choice(log, set); } else console.log('\nNEXT: best so far is round ' + top.run + ' with ' + num(top.second) + '. Change one thing and run it again.');
   }
   console.log('\n' + ((Date.now() - started) / 1000).toFixed(0) + ' seconds');
   return 0;
 }
-module.exports = { duel, total, record, intact, seal, read, write, verdict, print, code, done, diary, main, MOST };
+module.exports = { duel, total, record, intact, seal, read, write, verdict, print, code, done, diary, main, MOST, SETS, APART, behaviour, apart, pair, kept };
 if (require.main === module) process.exitCode = main(process.argv.slice(2));

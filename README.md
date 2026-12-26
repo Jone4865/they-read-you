@@ -38,7 +38,7 @@ No dependencies. Tested with Node 24.
 | `app.js`, `scene.js` | The screens |
 | `soak.html` | 100 fans in a row, sped up |
 | `comeback.html` | The big screen reloaded in the middle of a match, next to one that never is |
-| `analyst.js` | The place for a second analyst. Empty today, so nothing about it shows in the game |
+| `analyst.js` | The second analyst, written with Junie. A fan can choose it from the second match on |
 | `bench.js`, `bench-players.js`, `referee.js` | Measures both analysts on the same virtual fans, after checking that the second one keeps the rules |
 | `booth.js` | One line for the booth |
 

@@ -543,10 +543,13 @@ $('weak').textContent = 'It has a blind side: a fan who shows a habit while scou
 $('reasons').textContent = Math.min(...saved.rows.map(r => r.reasons)).toFixed(1) + ' to ' + Math.max(...saved.rows.map(r => r.reasons)).toFixed(1);
 $('dieRate').textContent = 'In ' + num(saved.card.matches) + ' die-roller matches, the note above still named a habit in ' + (saved.card.named * 100).toFixed(1) + '% of them, and in ' + (saved.card.rematch * 100).toFixed(1) + '% after a rematch.';
 $('boothTime').textContent = 'A match takes about ' + Math.round(saved.time.quick.seconds) + ' seconds for a quick fan and ' + Math.round(saved.time.slow.seconds) + ' for a slow one, then a short replay.';
-/* the last test run of bench.js, whichever analyst did better. Hidden while there is no second analyst */
-const runs = (window.BENCH && window.BENCH.finals) || [], lastRun = runs[runs.length - 1];
-$('duel').hidden = !RIVAL || !lastRun;
-if (RIVAL && lastRun) $('duel').textContent = 'The first analyst against ' + WHO + ', on virtual fans kept aside for the test: ' + num(lastRun.house) + ' and ' + num(lastRun.second) + ' of ' + num(lastRun.calls) + ' picks read. ' + (runs.length === 1 ? 'The test was run once.' : 'The test was run ' + runs.length + ' times. This is the last one.');
+/* the last test run of each batch of bench.js, whichever analyst did better. An older version keeps its numbers, and says that it is older.
+   Hidden while there is no second analyst */
+const tested = ((window.BENCH && window.BENCH.batches) || []).filter(runs => runs.length);
+$('duel').hidden = !RIVAL || !tested.length;
+if (RIVAL) $('duel').textContent = tested.map((runs, i) => { const x = runs[runs.length - 1];
+  return (i ? 'Later, with new dice for those fans, the first analyst against ' : 'The first analyst against ') + (x.analyst === window.BENCH.now ? WHO : 'an earlier version of ' + WHO) +
+    ', on virtual fans kept aside for the test: ' + num(x.house) + ' and ' + num(x.second) + ' of ' + num(x.calls) + ' picks read. ' + (runs.length === 1 ? 'The test was run once.' : 'The test was run ' + runs.length + ' times. This is the last one.'); }).join(' ');
 /* work log from jetbrains.json. The block stays hidden while that file is empty */
 const log = window.JETBRAINS || [];
 $('built').hidden = !log.length;

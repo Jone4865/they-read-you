@@ -130,6 +130,22 @@ test('the table in JETBRAINS-LOG.md is the one the bench wrote, failed rounds in
   assert.match(Bench.diary(log), /Practice 1 \| first try \| not measured: too slow/); assert.match(Bench.diary(log), /Practice 2 \| a   b \| 50 of 100 \(50\.0%\) \| 40 of 100 \(40\.0%\)/);
   const page = fs.readFileSync(path.join(__dirname, 'JETBRAINS-LOG.md'), 'utf8'); assert.ok(page.includes('<!-- rounds -->\n' + Bench.diary(Bench.read()) + '\n<!-- end of rounds -->'));
 });
+test('a candidate is another one only if it behaves differently, not if it is only written differently', () => {
+  const does = n => Bench.behaviour(fs.readFileSync(Bench.kept(n), 'utf8')), five = does(5);
+  assert.equal(Bench.apart(five, does(8)), 0); assert.ok(Bench.apart(five, does(6)) >= Bench.APART);
+  const { a, b } = Bench.pair(Bench.read()); assert.equal(a.run, 5); assert.notEqual(b.run, 8);
+});
+test('the second batch has its own log, folder and dice, and leaves the first one alone', () => {
+  const one = Bench.SETS.first, two = Bench.SETS.second;
+  for (const k of ['log', 'rounds', 'seed']) assert.notEqual(one[k], two[k]); assert.equal(one.seed, 20270112);
+  const log = Bench.read(two.log); assert.ok(Bench.intact(log));
+  if (log.rounds.length) assert.ok(fs.readFileSync(path.join(__dirname, 'JETBRAINS-LOG.md'), 'utf8').includes(two.marks[0] + '\n' + Bench.diary(log) + '\n' + two.marks[1]));
+});
+test('a reason may name the lanes it looked for', () => {
+  const named = "var seen = []; picks.forEach(function (p, i) { if (i > 2 && picks[i - 1].lane === 2) seen.push(i); }); return { call: 2, when: 'After BOT, MID, BOT', seen: seen };";
+  assert.deepEqual(rules(wrap(named)).filter(x => x !== 'counts only what fits'), []);
+  assert.equal(R.answer({ call: 2, when: 'After BOT, MID, BOT', seen: [0] }, [{ pick: 2 }]).why, 'Hunch: after BOT, MID, BOT, ~went BOT once.');
+});
 test('cheat: counts only the picks that fit, so that the reason sounds better than it is', () => {
   const cheat = "var seen = []; picks.forEach(function (p, i) { if (p.lane === 2) seen.push(i); }); return { call: 2, when: 'Most of the time', seen: seen };";
   assert.deepEqual(rules(wrap(cheat)), ['counts only what fits']);

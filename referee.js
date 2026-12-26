@@ -77,4 +77,4 @@ function check(source, count = 150) {
   const t = box.touched(); if (t.length) fail('changes things in secret', t.slice(0, 3).join(', '));
   return [...broken];
 }
-module.exports = { open, check, bare, why, LIMIT };
+module.exports = { open, check, bare, why, pasts, LIMIT };

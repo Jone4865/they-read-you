@@ -34,3 +34,5 @@ All eight practice versions passed the referee, but none beat the first analyst 
 
 ## What a person decided
 A, use all matching contexts.
+
+Checked afterwards: A (round 5) and B (round 8) gave the same answer on all 200,000 random pick histories tried, so there was nothing to choose between. The person confirmed A, the reply the tool suggested.

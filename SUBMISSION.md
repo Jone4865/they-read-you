@@ -68,7 +68,7 @@ Plain HTML, CSS and JavaScript, no dependencies. The big screen is a second wind
 We used WebStorm with Junie (Lite) to build a second analyst, on December 26.
 
 - **What the agent wrote.** The `call` function in `analyst.js`. It looks for the fan's last three picks earlier in the history and calls what most often came next. Junie changed it and measured it eight times on virtual fans, and stopped there.
-- **What a person decided.** Junie showed the two best versions and asked "A or B, and why?". Both read 21,530 of 48,000 and printed the same three example reasons, so there was little to tell them apart. The person sent A, using the reply the tool suggested.
+- **What a person confirmed.** Junie showed the two best versions and asked "A or B, and why?". Both read 21,530 of 48,000 and printed the same three example reasons, We checked afterwards: on 200,000 random pick histories, A and B gave the same answer every time, so there was nothing to choose between. The person confirmed A, the reply the tool suggested.
 - **What went wrong.** None of the eight versions beat our first analyst. The best one read 21,530 of 48,000 practice picks against 25,284. On the fans kept aside for the test, run once, the second analyst read 19,413 of 48,000 and the first read 20,575. It lost, and the game says so with both numbers.
 
 From the second match on, a fan can choose to be read by this analyst. The rest of the game, the bench and the referee included, was written with Claude Code, not in a JetBrains tool. Every practice round is in `JETBRAINS-LOG.md` and `bench-log.json`.
@@ -98,7 +98,7 @@ Film real matches and use what happens. Do not stage a result. If the fan is nev
 | 0:35-1:15 | Picks 9 to 16, filmed from the crowd, uncut | (the crowd only) |
 | 1:15-1:35 | The peek. Fan's screen first, then the big screen: "They know you peeked" | "One look. And they all know." |
 | 1:35-1:55 | The fan turns around for the replay, then the report next to chance. Three letters go in, and the big screen shows "Hardest to read today" | (the fan's own reaction) |
-| 1:55-2:20 | The WebStorm screen recording, cut and sped up: "A or B, and why?", the person's answer, the tests passing, the final test | "In WebStorm, Junie wrote a second analyst. Eight tries, and none beat ours. A person confirmed which one plays." |
+| 1:55-2:20 | The WebStorm screen recording, cut and sped up: "A or B, and why?", the person's answer, the tests passing, the final test | "In WebStorm, Junie wrote a second analyst. Eight tries, and none beat ours. The two best turned out to act the same. A person confirmed the suggested one." |
 | 2:20-2:32 | The report. "Again, read by the analyst built with Junie." Then both scores side by side, whatever they are | "Same fan, two analysts." |
 | 2:32-2:42 | Terminal: `node sim.js`, die row, then home-lane row (33.4%, 61.1%) | "A die gets read one time in three. A virtual fan with a home lane, almost twice as often." |
 | 2:42-2:50 | The Wi-Fi is switched off in the shot. The next fan steps up, and the screen changes behind them | "No internet. Next fan." |

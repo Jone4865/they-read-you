@@ -90,7 +90,7 @@ function diary(log) {
 function keep(log, set) {
   write(log, set.log); if (!fs.existsSync(DIARY)) return;
   let s = fs.readFileSync(DIARY, 'utf8'); const [a, z] = set.marks;
-  if (set.second && !s.includes(a)) s = s.replace(/\n*$/, '\n') + '\n## The second batch of rounds\n\nThe rounds and the test further up stay as they were. These are kept in `bench-log-2.json`, and their test has new dice. The bench writes this table itself.\n\n' + a + '\n' + z + '\n';
+  if (set.second && !s.includes(a)) s = s.replace(/\n*$/, '\n') + '\n## The second batch of rounds\n\nThe rounds and the test further up stay as they were. These are kept in `bench-log-2.json`, and their test has new dice. The changes to the bench for this batch and the task in `.junie/reason-task.md` were written with Claude Code, outside JetBrains tools. The bench writes this table itself.\n\n' + a + '\n' + z + '\n';
   const i = s.indexOf(a), j = s.indexOf(z);
   if (i >= 0 && j > i) fs.writeFileSync(DIARY, s.slice(0, i + a.length) + '\n' + diary(log) + '\n' + s.slice(j));
 }

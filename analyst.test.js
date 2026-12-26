@@ -143,7 +143,7 @@ test('the second batch has its own log, folder and dice, and leaves the first on
 });
 test('a reason may name the lanes it looked for', () => {
   const named = "var seen = []; picks.forEach(function (p, i) { if (i > 2 && picks[i - 1].lane === 2) seen.push(i); }); return { call: 2, when: 'After BOT, MID, BOT', seen: seen };";
-  assert.deepEqual(rules(wrap(named)).filter(x => x !== 'counts only what fits'), []);
+  assert.deepEqual(rules(wrap(named)), []);
   assert.equal(R.answer({ call: 2, when: 'After BOT, MID, BOT', seen: [0] }, [{ pick: 2 }]).why, 'Hunch: after BOT, MID, BOT, ~went BOT once.');
 });
 test('cheat: counts only the picks that fit, so that the reason sounds better than it is', () => {

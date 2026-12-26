@@ -18,14 +18,14 @@ Comments are part of a version's fingerprint, so do this first:
 Measure with the second batch only, one command per version:
 `node bench.js --second "what you changed"`
 
-Keep going until it says STOP (two versions that behave differently, or eight rounds). Bad rounds stay in the log.
+Practice ends at once when a second version behaves differently (or after eight rounds), so measure only versions you would show as A or B, not drafts. Bad rounds stay in the log.
 
 ## Ask, then wait
 Show the person everything from FOR THE PERSON on, exactly as printed. Ask: **"A or B, and why?"** (If there is only A, say so and ask "Shall A play, and why?") Then stop and wait. Never choose or answer for them, and never write an answer they did not give.
 
 ## After the answer
 1. `node bench.js --second --use N` (the round they chose).
-2. In `analyst.js`: their answer in their own words in `person` (add an English translation if needed), the tools you really used in `madeWith` (include "WebStorm" only if you ran in it), today's date in `date`.
+2. In `analyst.js`: their answer in their own words in `person` (add an English translation if needed), on one line in double quotes with no double quotes or backslashes inside (use single quotes for quoted words), the tools you really used in `madeWith` (include "WebStorm" only if you ran in it), today's date in `date`.
 3. `node bench.js --second --test`, once. A loss is a result. Do not change the analyst afterwards.
 4. Append a short section at the end of `JETBRAINS-LOG.md`: your tool and model, what you were told, what A and B were, what went wrong, what the person said. Only what happened. Do not edit older lines or the tables.
 5. Add one entry to `jetbrains.json` with the same fields as the first (`tool`, `date`, `what`, `human`). Leave the first as it is.

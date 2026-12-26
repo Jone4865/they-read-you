@@ -1,4 +1,156 @@
 {
- "rounds": [],
- "finals": []
+ "rounds": [
+  {
+   "run": 1,
+   "at": "2026-12-26T08:31:14.747Z",
+   "analyst": "8d8848c4a1cafdb5",
+   "note": "three-pick lane shapes",
+   "calls": 48000,
+   "house": 25284,
+   "second": 18276,
+   "swing": 269,
+   "before": ""
+  },
+  {
+   "run": 2,
+   "at": "2026-12-26T08:31:32.377Z",
+   "analyst": "c30c5b0ecf8212e2",
+   "note": "split three-lane directions",
+   "calls": 48000,
+   "house": 25284,
+   "second": 18276,
+   "swing": 269,
+   "before": "a67d505f23994dc6"
+  },
+  {
+   "run": 3,
+   "at": "2026-12-26T08:32:01.978Z",
+   "analyst": "5af25a83035f7d3b",
+   "note": "use four recent matching cases",
+   "calls": 48000,
+   "house": 25284,
+   "second": 18043,
+   "swing": 273,
+   "before": "a91862dbc1111fb9"
+  },
+  {
+   "run": 4,
+   "at": "2026-12-26T08:32:17.626Z",
+   "analyst": "11d6c4f41cce916c",
+   "note": "exact three pick context",
+   "calls": 48000,
+   "house": 25284,
+   "second": 21468,
+   "swing": 246,
+   "before": "a9ea313ebd8ec48e"
+  },
+  {
+   "run": 5,
+   "at": "2026-12-26T08:32:27.411Z",
+   "analyst": "39e2a99bd48cf1ac",
+   "note": "use all matching contexts",
+   "calls": 48000,
+   "house": 25284,
+   "second": 21530,
+   "swing": 245,
+   "before": "f9beb071df099dc8"
+  },
+  {
+   "run": 6,
+   "at": "2026-12-26T08:32:43.800Z",
+   "analyst": "f9a146222cee73f4",
+   "note": "exact four pick context",
+   "calls": 48000,
+   "house": 25284,
+   "second": 19837,
+   "swing": 268,
+   "before": "3a99dd1ae61e5a10"
+  },
+  {
+   "run": 7,
+   "at": "2026-12-26T08:33:04.071Z",
+   "analyst": "adac87cbc91cbad8",
+   "note": "back off when four pick pattern is sparse",
+   "calls": 48000,
+   "house": 25284,
+   "second": 21316,
+   "swing": 247,
+   "before": "835d76375690b63c"
+  },
+  {
+   "run": 8,
+   "at": "2026-12-26T08:33:16.809Z",
+   "analyst": "8be62398dd13f56f",
+   "note": "fixed three pick context again",
+   "calls": 48000,
+   "house": 25284,
+   "second": 21530,
+   "swing": 245,
+   "before": "7c9f1081a578d5e3"
+  }
+ ],
+ "finals": [
+  {
+   "run": 1,
+   "at": "2026-12-26T08:39:53.977Z",
+   "analyst": "39e2a99bd48cf1ac",
+   "rounds": 8,
+   "calls": 48000,
+   "house": 20575,
+   "second": 19413,
+   "swing": 263,
+   "rows": [
+    {
+     "id": "mover",
+     "name": "Moves house",
+     "calls": 8000,
+     "house": 3006,
+     "second": 2943,
+     "swing": 107
+    },
+    {
+     "id": "stubborn",
+     "name": "Stays after being read",
+     "calls": 8000,
+     "house": 3215,
+     "second": 2844,
+     "swing": 136
+    },
+    {
+     "id": "pairs",
+     "name": "Goes in pairs",
+     "calls": 8000,
+     "house": 3446,
+     "second": 3427,
+     "swing": 97
+    },
+    {
+     "id": "mirror",
+     "name": "There and back",
+     "calls": 8000,
+     "house": 4857,
+     "second": 4649,
+     "swing": 81
+    },
+    {
+     "id": "balancer",
+     "name": "Keeps it even",
+     "calls": 8000,
+     "house": 3379,
+     "second": 2849,
+     "swing": 109
+    },
+    {
+     "id": "chance",
+     "name": "Another die roller",
+     "calls": 8000,
+     "house": 2672,
+     "second": 2701,
+     "swing": 107
+    }
+   ],
+   "before": ""
+  }
+ ],
+ "seal": "dcbcf45d1781db34"
 }

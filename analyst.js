@@ -22,9 +22,26 @@
 var Analyst = (function () {
   'use strict';
   return {
-    madeWith: '',  /* the tools it was really made with, for example "WebStorm, JetBrains Air, Junie". The game says "built in WebStorm" only if this does. Leave it empty if it was not */
-    date: '',      /* the day it was made */
-    person: '',    /* what a person decided or changed by hand */
-    call: null
+    madeWith: 'Junie, Node.js',  /* the tools it was really made with, for example "WebStorm, JetBrains Air, Junie". The game says "built in WebStorm" only if this does. Leave it empty if it was not */
+    date: '2026-12-26',      /* the day it was made */
+    person: 'A, use all matching contexts.',    /* what a person decided or changed by hand */
+    call: function (picks, random) {
+      function shape(a, b, c) {
+        return a * 9 + b * 3 + c;
+      }
+      var current = picks.length - 1;
+      var target = shape(picks[current - 2].lane, picks[current - 1].lane, picks[current].lane);
+      var seen = [];
+      for (var i = 3; i < picks.length; i++) {
+        if (shape(picks[i - 3].lane, picks[i - 2].lane, picks[i - 1].lane) === target) {
+          seen.push(i);
+        }
+      }
+      var counts = [0, 0, 0];
+      seen.forEach(function (index) { counts[picks[index].lane]++; });
+      var high = Math.max(counts[0], counts[1], counts[2]);
+      var best = [0, 1, 2].filter(function (lane) { return counts[lane] === high; });
+      return { call: best[Math.min(best.length - 1, Math.floor(random() * best.length))], when: 'After this same three pick pattern', seen: seen };
+    }
   };
 })();

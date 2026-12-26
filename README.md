@@ -45,6 +45,6 @@ No dependencies. Tested with Node 24.
 ## Limits
 - Not tested on real people yet. The numbers are from virtual players we wrote.
 - Both screens are windows on one computer. Nothing is sent over a network.
-- Work done in JetBrains tools is logged in `JETBRAINS-LOG.md`. It is empty today.
+- Work done in JetBrains tools is logged in `JETBRAINS-LOG.md`: the second analyst in `analyst.js`, written with Junie in WebStorm.
 
 Code: MIT. The pictures were made with Meta Muse (image generation and editing).

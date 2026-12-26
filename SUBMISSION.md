@@ -1,11 +1,10 @@
 # They Read You
 
-> **Not ready to submit.** Five things are missing:
-> 1. JetBrains work. The hackathon requires a JetBrains tool, and none has been used yet. If there is no record by January 9, we do not submit.
-> 2. The public repository. The code is MIT and has a first local commit, but nothing is on GitHub yet.
-> 3. A public address where the game can be played. Not deployed yet.
-> 4. The video. Not filmed yet. Only the script below exists.
-> 5. Real people. Nothing below has been tried on them.
+> **Not ready to submit.** Four things are missing:
+> 1. The public repository. The code is MIT and has a first local commit, but nothing is on GitHub yet.
+> 2. A public address where the game can be played. Not deployed yet.
+> 3. The video. Only the JetBrains part is recorded. The rest is the script below.
+> 4. Real people. Nothing below has been tried on them.
 >
 > Remove each line only when it is done.
 
@@ -66,10 +65,16 @@ The die stays at one in three, so the analyst is not cheating. It is not especia
 Plain HTML, CSS and JavaScript, no dependencies. The big screen is a second window on the same computer (BroadcastChannel).
 
 ## How we used JetBrains tools
-_Empty until it is true. Copy from JETBRAINS-LOG.md: what the agent wrote, what a person changed, and one thing that went wrong. The planned part is a second analyst, in `analyst.js`. From the second match on, a fan can choose to be read by it. Our bench measures both analysts on the same virtual fans, and we report the numbers win or lose. The rest of the game, the bench included, was not written in a JetBrains tool, and we say so._
+We used WebStorm with Junie (Lite) to build a second analyst, on December 26.
+
+- **What the agent wrote.** The `call` function in `analyst.js`. It looks for the fan's last three picks earlier in the history and calls what most often came next. Junie changed it and measured it eight times on virtual fans, and stopped there.
+- **What a person decided.** Junie showed the two best versions and asked "A or B, and why?". Both read 21,530 of 48,000 and printed the same three example reasons. The person took A, the one with all matching contexts.
+- **What went wrong.** None of the eight versions beat our first analyst. The best one read 21,530 of 48,000 practice picks against 25,284. On the fans kept aside for the test, run once, the second analyst read 19,413 of 48,000 and the first read 20,575. It lost, and the game says so with both numbers.
+
+From the second match on, a fan can choose to be read by this analyst. The rest of the game, the bench and the referee included, was written with Claude Code, not in a JetBrains tool. Every practice round is in `JETBRAINS-LOG.md` and `bench-log.json`.
 
 ## AI use
-The current code and this text were written with Claude (Anthropic, via Claude Code). The pictures were made with Meta Muse (image generation and editing). The game itself calls no AI model.
+The game and this text were written with Claude (Anthropic, via Claude Code). The second analyst in `analyst.js` was written by Junie (JetBrains). The pictures were made with Meta Muse (image generation and editing). The game itself calls no AI model.
 
 ## What is next
 Real people. Ten fans, one first match each: how often they are read, whether they peek, and whether the crowd laughs. After the match each fan gets one open question: "What just happened to you?" That is how we find out if being scouted can be felt in a minute. We will also count how many press "Again" without being asked, and how many people stop to watch while nobody is playing. Ten fans are 80 calls at most, and plain chance reads about 27 of 80. We will only say that people are easier to read than a die at 35 or more. Ten fans may be too few to show it.
@@ -93,7 +98,7 @@ Film real matches and use what happens. Do not stage a result. If the fan is nev
 | 0:35-1:15 | Picks 9 to 16, filmed from the crowd, uncut | (the crowd only) |
 | 1:15-1:35 | The peek. Fan's screen first, then the big screen: "They know you peeked" | "One look. And they all know." |
 | 1:35-1:55 | The fan turns around for the replay, then the report next to chance. Three letters go in, and the big screen shows "Hardest to read today" | (the fan's own reaction) |
-| 1:55-2:20 | WebStorm, one screen recording: the task, a round that got worse, "A or B, and why?", the person's answer, the test run | Say what the agent did, what it got wrong and what the person chose. **Only after this work exists.** |
-| 2:20-2:32 | The report. "Again, read by the analyst built in WebStorm." Then both scores side by side, whatever they are | "Same fan, two analysts." **Only after the second analyst exists.** |
+| 1:55-2:20 | The WebStorm screen recording, cut and sped up: "A or B, and why?", the person's answer, the tests passing, the final test | "In WebStorm, Junie wrote a second analyst. Eight tries, and none beat ours. A person picked which one plays." |
+| 2:20-2:32 | The report. "Again, read by the analyst built with Junie." Then both scores side by side, whatever they are | "Same fan, two analysts." |
 | 2:32-2:42 | Terminal: `node sim.js`, die row, then home-lane row (33.4%, 61.1%) | "A die gets read one time in three. A virtual fan with a home lane, almost twice as often." |
 | 2:42-2:50 | The Wi-Fi is switched off in the shot. The next fan steps up, and the screen changes behind them | "No internet. Next fan." |

@@ -1,24 +1,34 @@
 # What we built in JetBrains tools
 
-**Nothing yet.** Everything in this repository up to and including the commit "Game before JetBrains" was written with Claude Code, outside JetBrains tools. That includes the empty place in `analyst.js`, the bench that measures it, the referee that checks its rules, and the task text in `.junie/analyst-task.md`.
+**We built the second analyst in `analyst.js`, using all matching three-pick contexts.** Everything in this repository up to and including the commit "Game before JetBrains" was written with Claude Code, outside JetBrains tools. That includes the empty place in `analyst.js`, the bench that measures it, the referee that checks its rules, and the task text in `.junie/analyst-task.md`.
 
 The job for WebStorm and Junie is the second analyst itself: the `call` function in `analyst.js`. This page is filled in while that happens, not afterwards.
 
 ## Tools
-_Empty until it is true: IDE and version, agent, model._
+Junie (gpt-6-luna), Node.js; the IDE and version were not provided in this session.
 
 ## What the agent was told
-_Empty until it is true. The task is in `.junie/analyst-task.md`. Every further message is copied here word for word._
+Do the job in .junie/analyst-task.md. Work alone through Part 1 until the bench says STOP. Then show me A and B, ask me to choose, and wait. After my answer, do Part 2 and finish.
 
 ## Every round
 The bench writes this table itself, the rounds that failed or got worse included.
 
 <!-- rounds -->
-No round yet.
+| Round | What changed | First analyst | Second analyst |
+|---|---|---|---|
+| Practice 1 | three-pick lane shapes | 25,284 of 48,000 (52.7%) | 18,276 of 48,000 (38.1%) |
+| Practice 2 | split three-lane directions | 25,284 of 48,000 (52.7%) | 18,276 of 48,000 (38.1%) |
+| Practice 3 | use four recent matching cases | 25,284 of 48,000 (52.7%) | 18,043 of 48,000 (37.6%) |
+| Practice 4 | exact three pick context | 25,284 of 48,000 (52.7%) | 21,468 of 48,000 (44.7%) |
+| Practice 5 | use all matching contexts | 25,284 of 48,000 (52.7%) | 21,530 of 48,000 (44.9%) |
+| Practice 6 | exact four pick context | 25,284 of 48,000 (52.7%) | 19,837 of 48,000 (41.3%) |
+| Practice 7 | back off when four pick pattern is sparse | 25,284 of 48,000 (52.7%) | 21,316 of 48,000 (44.4%) |
+| Practice 8 | fixed three pick context again | 25,284 of 48,000 (52.7%) | 21,530 of 48,000 (44.9%) |
+| **Test 1** | fans kept aside | 20,575 of 48,000 (42.9%) | 19,413 of 48,000 (40.4%) |
 <!-- end of rounds -->
 
 ## What went wrong
-_Empty until it is true._
+All eight practice versions passed the referee, but none beat the first analyst overall. The best was round 5 (21,530 of 48,000 versus 25,284), using exact three-pick contexts and all matching examples. Longer contexts and adaptations scored lower.
 
 ## What a person decided
-_Empty until it is true. The person's own words._
+A, use all matching contexts.

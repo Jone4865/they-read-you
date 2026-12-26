@@ -38,7 +38,7 @@ The last three columns are simpler methods on the same picks. "Most-used lane" a
 - **What it does not check:** a screen left on for a real day, a touch screen, heat, or the time the display needs to draw. The times above are for the page itself.
 
 ## The bench for a second analyst
-`analyst.js` is an empty place for a second analyst, and `node bench.js` measures it. **There is no result yet, because nobody has written that analyst.**
+`analyst.js` holds a second analyst written by Junie in WebStorm, and `node bench.js` measures it. Test on the fans kept aside, run once: the first analyst read 20,575 of 48,000 picks and the second 19,413. Luck alone moves these by about 263.
 
 - Both analysts play the same virtual fans. Each fan plays a first match against the first analyst. The rematch is then played twice from that same moment, with the same dice, once per analyst.
 - The fans for tuning are in `bots.js`. The fans for the test are in `bench-players.js` and are not shown while tuning.

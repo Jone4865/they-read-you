@@ -1,11 +1,13 @@
 # What we built in JetBrains tools
 
-**We built the second analyst in `analyst.js`, using all matching three-pick contexts.** Everything in this repository up to and including the commit "Game before JetBrains" was written with Claude Code, outside JetBrains tools. That includes the empty place in `analyst.js`, the bench that measures it, the referee that checks its rules, and the task text in `.junie/analyst-task.md`.
+**We built the second analyst in `analyst.js`, using all matching three-pick contexts.** Everything in this repository up to and including commit e48423e was written with Claude Code, outside JetBrains tools. That includes the empty place in `analyst.js`, the bench that measures it, the referee that checks its rules, and the task text in `.junie/analyst-task.md`.
 
 The job for WebStorm and Junie is the second analyst itself: the `call` function in `analyst.js`. This page is filled in while that happens, not afterwards.
 
 ## Tools
 Junie (gpt-6-luna), Node.js; the IDE and version were not provided in this session.
+
+Checked afterwards from our screen recording: the IDE was WebStorm and Junie ran in Lite mode.
 
 ## What the agent was told
 Do the job in .junie/analyst-task.md. Work alone through Part 1 until the bench says STOP. Then show me A and B, ask me to choose, and wait. After my answer, do Part 2 and finish.

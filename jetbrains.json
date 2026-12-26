@@ -3,6 +3,6 @@
   "tool": "WebStorm with Junie (Lite)",
   "date": "2026-12-26",
   "what": "Junie wrote the second analyst in analyst.js. It looks for the fan's last three picks earlier in the history and calls what most often came next. Eight practice versions were measured and none beat the first analyst.",
-  "human": "A person chose between the two best versions, which read the same number of picks, and took A: all matching contexts."
+  "human": "The two best versions read the same number of picks and printed the same example reasons. A person answered A, using the reply the tool suggested."
  }
 ]

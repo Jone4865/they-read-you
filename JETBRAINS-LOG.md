@@ -1,6 +1,6 @@
 # What we built in JetBrains tools
 
-**We built the second analyst in `analyst.js`, using all matching three-pick contexts.** Everything in this repository up to and including commit e48423e was written with Claude Code, outside JetBrains tools. That includes the empty place in `analyst.js`, the bench that measures it, the referee that checks its rules, and the task text in `.junie/analyst-task.md`.
+**We built the second analyst in `analyst.js`, using all matching three-pick contexts.** Everything in this repository up to and including commit 471df81 was written with Claude Code, outside JetBrains tools. That includes the empty place in `analyst.js`, the bench that measures it, the referee that checks its rules, and the task text in `.junie/analyst-task.md`.
 
 The job for WebStorm and Junie is the second analyst itself: the `call` function in `analyst.js`. This page is filled in while that happens, not afterwards.
 

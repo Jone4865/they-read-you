@@ -4,7 +4,7 @@ Everyone sees your next move. Except you.
 
 A booth game for two screens. Cloud9 scouts its opponents. Now it's your turn. The fan turns their back to the big screen and chooses a lane to push: TOP, MID or BOT. Eight picks to learn you. They call the ninth. For picks 1 to 8 the analyst only watches. From pick 9 to 16 its call goes up on the big screen 1.5 seconds before the fan's buttons open for three seconds, so the whole crowd knows where the fan is expected to go. The fan does not.
 
-Open `dist.html`. It needs no internet. You sit in the crowd first and watch two picks of a virtual fan. Then it is your turn. "Skip, my turn" goes straight there.
+Play it at https://they-read-you.jonelab.workers.dev, or open `dist.html`, which needs no internet. You sit in the crowd first and watch two picks of a virtual fan. Then it is your turn. "Skip, my turn" goes straight there.
 
 At a booth, press "Skip, my turn", then "Open the big screen", and drag the new window to the screen behind the fan. The fan picks on the laptop. While nobody is playing, both screens repeat a short preview. The two picks from the crowd are only for a visitor without a big screen.
 

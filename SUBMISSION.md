@@ -1,10 +1,11 @@
 # They Read You
 
-> **Not ready to submit.** Four things are missing:
-> 1. The public repository. The code is MIT and has a first local commit, but nothing is on GitHub yet.
-> 2. A public address where the game can be played. Not deployed yet.
-> 3. The video. Only the JetBrains part is recorded. The rest is the script below.
-> 4. Real people. Nothing below has been tried on them.
+> Play: https://they-read-you.jonelab.workers.dev
+> Code: https://github.com/Jone4865/they-read-you
+>
+> **Not ready to submit.** Two things are missing:
+> 1. The video. Only the JetBrains part is recorded. The rest is the script below.
+> 2. Real people. Nothing below has been tried on them.
 >
 > Remove each line only when it is done.
 

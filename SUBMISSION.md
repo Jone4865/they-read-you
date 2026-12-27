@@ -2,12 +2,9 @@
 
 > Play: https://they-read-you.jonelab.workers.dev
 > Code: https://github.com/Jone4865/they-read-you
+> Video: https://youtu.be/RnV5bq4OJMU
 >
-> **Not ready to submit.** Two things are missing:
-> 1. The video. Only the JetBrains part is recorded. The rest is the script below.
-> 2. Real people. Nothing below has been tried on them.
->
-> Remove each line only when it is done.
+> Nothing below has been tried on real people yet.
 
 ## Tagline
 Everyone sees your next move. Except you.
@@ -88,18 +85,34 @@ Real people. Ten fans, one first match each: how often they are read, whether th
 5. **Measuring.** Seven virtual players, a fixed seed and three simpler methods on the same picks. Then a whole day of fans in a row on the real page. Both are in `MEASUREMENTS.md`, with the places where a simpler method beats ours.
 6. **What we took out.** An earlier version called from the first pick, with nothing to go on. Watching first made the calls mean something.
 
-## Demo video script (2:50)
-Film real matches and use what happens. Do not stage a result. If the fan is never read, that is the video.
+## Demo video script (1:55)
+This matches the recorded cut. It has no sound, so the captions under the picture carry it. The fan is virtual and the picks are scripted, and no real person appears. Some parts are sped up or slowed down.
 
-| Time | Picture | Voice |
+| Time | Picture | On-screen caption |
 |---|---|---|
-| 0:00-0:12 | From inside the crowd. The call goes up: "Next push: BOT", and why. People cover their mouths. The fan has their back to it. They press BOT. CALLED IT, with BOT and BOT side by side. The crowd goes off | "Everyone here knew. The fan didn't." |
-| 0:12-0:22 | Title. Then the fan turns their back to the screen | "Cloud9 scouts its opponents. Now it's your turn." |
-| 0:22-0:35 | The counts going up on the big screen. The hall goes dark, then the 9 | "Eight picks to learn you. They call the ninth." |
-| 0:35-1:15 | Picks 9 to 16, filmed from the crowd, uncut | (the crowd only) |
-| 1:15-1:35 | The peek. Fan's screen first, then the big screen: "They know you peeked" | "One look. And they all know." |
-| 1:35-1:55 | The fan turns around for the replay, then the report next to chance. Three letters go in, and the big screen shows "Hardest to read today" | (the fan's own reaction) |
-| 1:55-2:20 | The WebStorm screen recording, cut and sped up: "A or B, and why?", the person's answer, the tests passing, the final test | "In WebStorm, Junie wrote a second analyst. Eight tries, and none beat ours. The two best turned out to act the same. A person confirmed the suggested one." |
-| 2:20-2:32 | The report. "Again, read by the analyst built with Junie." Then both scores side by side, whatever they are | "Same fan, two analysts." |
-| 2:32-2:42 | Terminal: `node sim.js`, die row, then home-lane row (33.4%, 61.1%) | "A die gets read one time in three. A virtual fan with a home lane, almost twice as often." |
-| 2:42-2:50 | The Wi-Fi is switched off in the shot. The next fan steps up, and the screen changes behind them | "No internet. Next fan." |
+| 0:00 | From inside a drawn crowd. The big screen says "Next push: BOT" and why. The crowd covers their mouths | The map has three lanes: top, mid, bot. Pick the one you push next. |
+| 0:04 | The same call, then the virtual fan picks | An analyst tries to guess your pick. The crowd sees the guess. You don't. |
+| 0:08 | Read. The crowd laughs | Everyone here knew. The fan didn't. |
+| 0:11 | Title card: "A booth game for Cloud9 fan events." | One fan plays. The whole line watches. |
+| 0:15 | The fan's laptop, then the big screen beside it: "You're the scouts now" | Cloud9 scouts its opponents. Now it's your turn. |
+| 0:21 | Picks 1 to 8, sped up. The counts for TOP, MID and BOT go up. Then the big 9 | Eight picks to learn you. They call the ninth. |
+| 0:31 | The call for pick 9 goes up on the big screen only | Pick 9. Only the crowd sees the call: BOT. |
+| 0:34 | MISSED: called BOT, went MID. The crowd cheers | The fan goes MID. Missed. |
+| 0:36 | The call for pick 10 | Pick 10. The call is BOT again. |
+| 0:39 | CALLED IT: BOT and BOT | The fan goes BOT. Called it. |
+| 0:41 | Later picks, sped up | BOT is this fan's favourite lane, so BOT keeps coming up. |
+| 0:45 | The laptop offers "Peek" or "Don't look" | Pick 14. The fan may peek at the call, once. |
+| 0:48 | "They know you peeked". The fan looks back, picks BOT anyway: WENT ANYWAY | One look. And they all know. |
+| 0:51 | Picks 15 and 16 | Picks 15 and 16. |
+| 0:54 | CALLED IT on pick 16, slowed down | Read 4, fooled 3. The peeked pick doesn't count. |
+| 0:57 | "What they saw": the replay on both screens | The fan turns around and sees what the crowd saw. |
+| 1:01 | Close view of the report: "They read you 4 of 7" next to chance, and picks 9 to 16 | Read 4 of 7. Plain chance is 1 in 3. |
+| 1:07 | "Hardest to read today" with one test entry | Three letters go on today's board: hardest to read. |
+| 1:12 | Stills from the WebStorm screen recording, cropped and joined: the "A or B, and why?" question and the reply | Large text on the slide: Junie wrote and tested 8 versions. A person confirmed the suggested reply: A |
+| 1:19 | The first lines of Junie's summary | Large text on the slide: None beat our first analyst. You can still play against the one we kept. |
+| 1:25 | The report's two "Again" buttons, then "Read by the analyst built with Junie" | Same fan, two analysts. |
+| 1:28 | Rematch picks, sped up | Junie's analyst calls TOP, then MID. |
+| 1:33 | "7/8", with 4 of 7 and 7 of 8 side by side | Rematch: 7 of 8, but these picks repeat every six. In our virtual test, ours still read more. |
+| 1:39 | Output of `node sim.js`, the die row and the home-lane row (33.4%, 61.1%) | A die gets read one time in three. A virtual fan with a home lane, almost twice as often. |
+| 1:46 | The waiting screens for the next fan. The video does not show the network being turned off | Runs from one file, no internet needed. Next fan. |
+| 1:50 to 1:55 | End card: title, tagline, play and code addresses | (none) |
